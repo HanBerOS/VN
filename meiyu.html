@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>梅雨之前</title>
+<link rel="preload" as="image" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SQHebT2zco9dI2xfEUtcgZQAnRf">
+<link rel="preload" as="image" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MYIBbHI2IofZiPxlkkCcsZMWnZg">
+<link rel="preload" as="image" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VYt1bG5F3ojNVdxhhK0c25IQncg">
+<link rel="preload" as="image" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TWkwbROP0o3Inix0Twxc1klWnGm">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--s:8px}
+html,body{height:100%;background:#000;overflow:hidden}
+body{
+  font-family:'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+  color:#f2f2f2;display:flex;align-items:center;justify-content:center;
+  -webkit-font-smoothing:antialiased;
+}
+#stage{
+  position:relative;width:min(100vw,177.78vh);height:min(100dvh,56.25vw);
+  background:#000;overflow:hidden;user-select:none;
+}
+/* ---------- 背景 ---------- */
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .9s ease}
+.bg.on{opacity:1}
+#shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.26) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,0) 62%,rgba(0,0,0,.45) 100%)}
+/* ---------- 立绘 ---------- */
+#sprite{
+  position:absolute;left:50%;bottom:0;height:94%;
+  transform:translateX(-50%);opacity:0;transition:opacity .4s ease;
+  pointer-events:none;display:flex;align-items:flex-end;justify-content:center;
+}
+#sprite.on{opacity:1}
+#sprite img{height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+#sprite.hide{display:none}
+/* ---------- 顶部 ---------- */
+#topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;
+  padding:calc(var(--s)*1.3) calc(var(--s)*1.7);z-index:40;pointer-events:none}
+#modeTag{font-size:calc(var(--s)*1.1);letter-spacing:.14em;color:#fff;
+  background:rgba(10,14,24,.7);border:1px solid rgba(255,255,255,.22);
+  padding:calc(var(--s)*.35) calc(var(--s)*1)}
+#menu{display:flex;gap:calc(var(--s)*.4);pointer-events:auto;transition:opacity .3s}
+#stage.ended #menu,#stage.ended #modeTag{opacity:0;pointer-events:none}
+#menu button{
+  font-family:inherit;font-size:calc(var(--s)*1.1);color:#e8e8e8;letter-spacing:.06em;
+  background:rgba(10,14,24,.62);border:1px solid rgba(255,255,255,.18);
+  padding:calc(var(--s)*.4) calc(var(--s)*.85);cursor:pointer;transition:.18s;
+}
+#menu button:hover{background:rgba(60,110,190,.55);border-color:rgba(160,200,255,.7)}
+#menu button.active{background:rgba(60,110,190,.78);border-color:#9cc6ff}
+/* ---------- 对话框 ---------- */
+#dialog{
+  position:absolute;left:0;right:0;bottom:0;height:29%;
+  background:linear-gradient(180deg,rgba(6,9,16,.80),rgba(4,6,12,.93));
+  border-top:1px solid rgba(255,255,255,.22);
+  padding:calc(var(--s)*3.2) calc(var(--s)*3.4) calc(var(--s)*2.2);
+  cursor:pointer;z-index:20;opacity:0;transition:opacity .3s;
+}
+#dialog.on{opacity:1}
+#namebox{
+  position:absolute;top:calc(var(--s)*-1.9);left:calc(var(--s)*2.6);
+  min-width:calc(var(--s)*10);text-align:center;
+  background:rgba(22,30,48,.96);border:1px solid rgba(150,190,255,.45);
+  padding:calc(var(--s)*.4) calc(var(--s)*1.6);
+  font-size:calc(var(--s)*1.3);letter-spacing:.1em;color:#dce9ff;
+  opacity:0;transition:.2s;
+}
+#namebox.on{opacity:1}
+#text{font-size:calc(var(--s)*1.72);line-height:1.95;letter-spacing:.02em;color:#f4f4f4;max-height:100%;overflow:hidden}
+#next{position:absolute;right:calc(var(--s)*2);bottom:calc(var(--s)*1.2);
+  font-size:calc(var(--s)*1.2);color:#9cc6ff;opacity:0;animation:blink 1.4s infinite}
+#next.on{opacity:1}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:.95}}
+/* ---------- 选项 ---------- */
+#choices{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+  gap:calc(var(--s)*1.3);z-index:50;background:rgba(0,0,0,.36)}
+#choices.on{display:flex}
+#choices button{
+  width:min(62%,calc(var(--s)*74));font-family:inherit;font-size:calc(var(--s)*1.5);
+  color:#eef3ff;text-align:left;padding:calc(var(--s)*1.3) calc(var(--s)*2.2);
+  background:linear-gradient(180deg,rgba(24,34,56,.95),rgba(14,20,34,.95));
+  border:1px solid rgba(140,180,240,.45);cursor:pointer;transition:.18s;
+  box-shadow:0 calc(var(--s)*.5) calc(var(--s)*1.4) rgba(0,0,0,.45);
+}
+#choices button:hover{background:linear-gradient(180deg,rgba(56,96,160,.95),rgba(30,50,86,.95));border-color:#9cc6ff;transform:translateX(calc(var(--s)*.3))}
+/* ---------- 章节 ---------- */
+#chapter{position:absolute;inset:0;background:#04060c;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:calc(var(--s)*1.6);z-index:70;opacity:0;pointer-events:none;transition:opacity .7s}
+#chapter.on{opacity:1;pointer-events:auto}
+#chapter .ct{font-family:'Noto Serif SC',serif;font-size:calc(var(--s)*2.2);letter-spacing:.3em;color:#e6eefc;text-indent:.3em}
+#chapter .cs{width:calc(var(--s)*10);height:1px;background:rgba(160,200,255,.6)}
+/* ---------- 全屏层 ---------- */
+.screen{position:absolute;inset:0;z-index:90;display:none;align-items:center;justify-content:center}
+.screen.on{display:flex}
+/* 标题 */
+#title{
+  flex-direction:column;justify-content:center;
+  background:linear-gradient(180deg,rgba(3,6,12,.55),rgba(3,6,12,.82)),
+  url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KFxYb7cjqoTJUPx3dm4cisYTnHh") center/cover;
+}
+#logo{font-family:'Noto Serif SC',serif;font-size:calc(var(--s)*7.2);font-weight:600;letter-spacing:.2em;text-indent:.2em;
+  color:#fff;text-shadow:0 calc(var(--s)*.4) calc(var(--s)*1.6) rgba(0,0,0,.8);line-height:1.1}
+#logoSub{font-size:calc(var(--s)*1.15);letter-spacing:.3em;color:rgba(255,255,255,.7);margin-top:calc(var(--s)*1.2);text-indent:.3em}
+#titleMenu{margin-top:calc(var(--s)*4.2);display:flex;flex-direction:column;gap:calc(var(--s)*.8);align-items:center}
+#titleMenu button{
+  width:calc(var(--s)*24);font-family:'Noto Serif SC',serif;font-size:calc(var(--s)*1.5);letter-spacing:.24em;text-indent:.24em;
+  color:#eaf1ff;background:rgba(10,16,28,.55);border:1px solid rgba(160,200,255,.35);
+  padding:calc(var(--s)*.95) 0;cursor:pointer;transition:.2s;
+}
+#titleMenu button:hover{background:rgba(52,96,164,.7);border-color:#9cc6ff}
+#footNote{position:absolute;bottom:calc(var(--s)*1.6);width:100%;text-align:center;font-size:calc(var(--s)*.95);color:rgba(255,255,255,.45)}
+/* 弹窗 */
+#modal{background:rgba(0,0,0,.7)}
+.box{
+  width:min(72%,calc(var(--s)*68));max-height:80%;
+  background:linear-gradient(180deg,rgba(20,28,44,.98),rgba(10,14,24,.98));
+  border:1px solid rgba(150,190,255,.35);
+  display:flex;flex-direction:column;padding:calc(var(--s)*2.2);
+}
+.box h2{font-family:'Noto Serif SC',serif;font-size:calc(var(--s)*1.6);font-weight:600;letter-spacing:.2em;
+  color:#dce9ff;padding-bottom:calc(var(--s)*1.2);border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:calc(var(--s)*1.4)}
+.box .body{overflow-y:auto;font-size:calc(var(--s)*1.2);line-height:1.9;color:#dfe6f2;flex:1;padding-right:calc(var(--s)*.4)}
+.box .body::-webkit-scrollbar{width:4px}
+.box .body::-webkit-scrollbar-thumb{background:rgba(150,190,255,.5)}
+.box .acts{display:flex;gap:calc(var(--s)*.8);justify-content:flex-end;margin-top:calc(var(--s)*1.6)}
+.btn{font-family:inherit;font-size:calc(var(--s)*1.15);letter-spacing:.1em;color:#eaf1ff;
+  background:rgba(40,70,120,.65);border:1px solid rgba(160,200,255,.4);
+  padding:calc(var(--s)*.7) calc(var(--s)*1.8);cursor:pointer;transition:.18s}
+.btn:hover{background:rgba(70,116,190,.9);border-color:#9cc6ff}
+.btn.gray{background:rgba(40,44,56,.7);border-color:rgba(255,255,255,.2)}
+.btn.gray:hover{background:rgba(70,76,92,.9);border-color:rgba(255,255,255,.4)}
+/* 日志 */
+.logline{padding:calc(var(--s)*.55) 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.logline b{color:#9cc6ff;font-weight:500;margin-right:calc(var(--s)*.7)}
+/* 存档 */
+.slot{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*1);
+  padding:calc(var(--s)*1) calc(var(--s)*1.2);border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.03);margin-bottom:calc(var(--s)*.7);cursor:pointer;transition:.18s}
+.slot:hover{border-color:#9cc6ff;background:rgba(80,130,200,.18)}
+.slot .n{color:#9cc6ff;font-size:calc(var(--s)*1.15);letter-spacing:.1em}
+.slot .d{font-size:calc(var(--s)*1);color:rgba(230,238,252,.55);text-align:right;line-height:1.5}
+/* 结局回廊 */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--s)*.5)}
+.cell{border:1px solid rgba(255,255,255,.12);padding:calc(var(--s)*.7);background:rgba(255,255,255,.03)}
+.cell.un{border-color:rgba(150,190,255,.5);background:rgba(60,100,170,.18)}
+.cell .c1{font-size:calc(var(--s)*.9);letter-spacing:.16em;color:#9cc6ff;margin-bottom:calc(var(--s)*.35)}
+.cell .c2{font-family:'Noto Serif SC',serif;font-size:calc(var(--s)*1.12);color:#eef3ff;line-height:1.5}
+.cell.lock .c2{color:rgba(255,255,255,.25)}
+/* 设置 */
+.row{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--s)*.9) 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.row span{font-size:calc(var(--s)*1.15)}
+.seg{display:flex;gap:calc(var(--s)*.35)}
+.seg button{font-family:inherit;font-size:calc(var(--s)*1.05);color:#dfe6f2;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.18);padding:calc(var(--s)*.4) calc(var(--s)*1.1);cursor:pointer}
+.seg button.on{background:rgba(70,116,190,.9);border-color:#9cc6ff;color:#fff}
+/* 结局画面 */
+#ending{flex-direction:column;background:rgba(3,6,12,.93);gap:calc(var(--s)*1.2);text-align:center;padding:calc(var(--s)*3)}
+#ending .el{font-size:calc(var(--s)*1.1);letter-spacing:.45em;color:#9cc6ff;text-indent:.45em}
+#ending .et{font-family:'Noto Serif SC',serif;font-size:calc(var(--s)*4.2);letter-spacing:.18em;text-indent:.18em;color:#fff}
+#ending .ed{font-size:calc(var(--s)*1.2);line-height:1.95;color:rgba(236,242,252,.65);max-width:calc(var(--s)*60)}
+#ending .eb{display:flex;gap:calc(var(--s)*.9);margin-top:calc(var(--s)*2)}
+#ending .ed .ep{margin-top:calc(var(--s)*1.3);padding-top:calc(var(--s)*1.1);border-top:1px solid rgba(255,255,255,.14);font-size:calc(var(--s)*1.02);line-height:2;color:rgba(236,242,252,.5);text-align:left}
+/* 提示 */
+#toast{position:absolute;left:50%;bottom:calc(var(--s)*22);transform:translateX(-50%);
+  background:rgba(10,16,28,.94);border:1px solid rgba(150,190,255,.5);color:#eaf1ff;
+  padding:calc(var(--s)*.7) calc(var(--s)*1.8);font-size:calc(var(--s)*1.1);z-index:130;
+  opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1}
+/* 竖屏 */
+#stage.portrait{width:100vw;height:100dvh}
+#stage.portrait #sprite{height:56%}
+#stage.portrait #dialog{height:31%;padding:calc(var(--s)*3) calc(var(--s)*2.4) calc(var(--s)*2)}
+#stage.portrait #text{font-size:calc(var(--s)*1.6)}
+#stage.portrait #namebox{font-size:calc(var(--s)*1.2);top:calc(var(--s)*-1.7);left:calc(var(--s)*1.6)}
+#stage.portrait #menu button{font-size:calc(var(--s)*.95);padding:calc(var(--s)*.35) calc(var(--s)*.55)}
+#stage.portrait #modeTag{font-size:calc(var(--s)*.95)}
+#stage.portrait #logo{font-size:calc(var(--s)*6)}
+#stage.portrait #titleMenu button{width:calc(var(--s)*20);font-size:calc(var(--s)*1.3)}
+#stage.portrait #choices button{width:88%;font-size:calc(var(--s)*1.3)}
+#stage.portrait .box{width:92%;padding:calc(var(--s)*1.8)}
+#stage.portrait .box .body{font-size:calc(var(--s)*1.1)}
+#stage.portrait .grid{grid-template-columns:repeat(2,1fr)}
+#stage.portrait #ending .et{font-size:calc(var(--s)*3.2)}
+#stage.portrait #ending .ed{max-width:88%;font-size:calc(var(--s)*1.1)}
+
+/* 合并站：标题页返回作品选择 */
+#titleMenu .titleBack{display:block;width:calc(var(--s)*20);text-align:center;
+ font-size:calc(var(--s)*1.08);letter-spacing:.26em;color:rgba(232,232,232,.5);
+ text-decoration:none;padding:calc(var(--s)*.5) 0;border:1px solid transparent;
+ transition:.25s;margin-top:calc(var(--s)*.5)}
+#titleMenu .titleBack:hover{color:#f2f2f2;border-color:rgba(217,204,182,.5)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg" id="bgA"></div>
+  <div class="bg" id="bgB"></div>
+  <div id="sprite"><img id="spImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
+  <div id="shade"></div>
+
+  <div id="topbar">
+    <div id="modeTag">普通模式</div>
+    <div id="menu">
+      <button data-act="log">记录</button>
+      <button data-act="auto">自动</button>
+      <button data-act="skip">快进</button>
+      <button data-act="save">存档</button>
+      <button data-act="load">读档</button>
+      <button data-act="config">设置</button>
+      <button data-act="title">标题</button>
+    </div>
+  </div>
+
+  <div id="dialog">
+    <div id="namebox"><span id="name"></span></div>
+    <div id="text"></div>
+    <div id="next">▼</div>
+  </div>
+
+  <div id="choices"></div>
+  <div id="chapter"><div class="ct"></div><div class="cs"></div></div>
+
+  <!-- 标题画面 -->
+  <div id="title" class="screen on">
+    <div id="logo">梅雨之前</div>
+    <div id="logoSub">BEFORE THE RAINY SEASON ENDS</div>
+    <div id="titleMenu">
+      <button data-act="hidden" id="tHidden" style="display:none">第二十四天</button>
+      <button data-act="new">开始游戏</button>
+      <button data-act="load">读取存档</button>
+      <button data-act="gallery">结局回廊</button>
+      <button data-act="config">设置</button>
+      <a class="titleBack" href="./index.html">作品选择</a>
+    </div>
+    <div id="footNote">含接吻、拥抱等亲密互动描写，无露骨内容 · 建议 15 岁以上游玩</div>
+  </div>
+
+  <!-- 结局画面 -->
+  <div id="ending" class="screen">
+    <div class="el" id="eLabel"></div>
+    <div class="et" id="eTitle"></div>
+    <div class="ed" id="eDesc"></div>
+    <div class="eb">
+      <button class="btn" id="eAfter" style="display:none">后日谈</button>
+      <button class="btn" id="eBack">回到标题</button>
+      <button class="btn gray" id="eGal">结局回廊</button>
+    </div>
+  </div>
+
+  <!-- 通用弹窗 -->
+  <div id="modal" class="screen">
+    <div class="box">
+      <h2 id="mTitle"></h2>
+      <div class="body" id="mBody"></div>
+      <div class="acts" id="mActs"></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<script>
+/* ===================== 资源 ===================== */
+var BG={
+  classroom:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MVIpbrHUAoQdmRx4oqEcvVQVn0G',
+  library:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Px1AbEV7MoengFxTIsJcD1Spneg',
+  field:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HBhqbvJ4roOaMhxtIHOcMzhinWf',
+  rain:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/M1LVb812mo2UQkxmpH9cj84YnEh',
+  roof:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TEmTbkW4koyBgNxacyDcP2hYnSg',
+  artroom:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SaYAbK8VdopMLZxAPzPc8xD4nlJ',
+  river:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KFxYb7cjqoTJUPx3dm4cisYTnHh',
+  store:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RwlUbQR8lok6Z2xAqXjc52QqnMc'
+};
+var SPR={
+  suwan:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SQHebT2zco9dI2xfEUtcgZQAnRf',
+  xiazhi:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MYIBbHI2IofZiPxlkkCcsZMWnZg',
+  jiangqi:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VYt1bG5F3ojNVdxhhK0c25IQncg',
+  shenyan:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TWkwbROP0o3Inix0Twxc1klWnGm'
+};
+
+/* ===================== 剧本 ===================== */
+function L(n,t,o){var x={n:n,t:t};if(o){for(var k in o)x[k]=o[k];}return x;}
+var N={};
+N.p0={chapter:'序 · 雨前七天',next:'p0a'};
+
+N.p0a={bg:'field',lines:[
+  L('','上海的六月，是从一场没有预告的雨开始的。'),
+  L('','但在那之前，有整整七天的晴。'),
+  L('','天蓝得过分，操场晒得发烫，所有人都心不在焉。'),
+  L('','教室后墙的倒计时牌翻到了「距期末 31 天」。'),
+  L('','我叫陈屿。没什么特长，成绩中游。'),
+  L('','唯一算得上本事的，是我很会看天气。'),
+  L('','不是预报那种。是闻出来的——风从哪个方向来，云压得多低，今晚会不会下雨。'),
+  L('','我妈在医院上夜班，一周有四个晚上不在家。'),
+  L('','所以我早就会一个人待着，也早就会在下雨之前把窗关好。')
+],next:'p0b'};
+
+N.p0b={bg:'roof',lines:[
+  L('','那天傍晚，我照例上了天台。'),
+  L('','城市在脚下亮起来，一片一片，像有人在下面点灯。'),
+  L('','手机响了，是周牧。'),
+  L('周牧','老陈，明天带伞。'),
+  L('@me','你怎么知道要下雨。'),
+  L('周牧','我不知道。我妈说的。'),
+  L('','我笑了一下，挂了电话。'),
+  L('','天边的云正在往这边堆，很慢，但很有把握。'),
+  L('','那年梅雨，一共下了二十三天。'),
+  L('','而我在那二十三天里，遇见了四个人。')
+],next:'p1'};
+
+/* ---------- 序章 · 共通线 ---------- */
+N.p1={bg:'classroom',lines:[
+  L('','六月的上海，雨从早下到晚。'),
+  L('','像有人把整座城市，泡进了一层薄薄的膜里。'),
+  L('','窗户上的水痕一道追着一道，把操场揉成一团模糊的绿。'),
+  L('周牧','陈屿，你今天第七次看窗外了。'),
+  L('@me','……你在数？'),
+  L('周牧','我一直数着呢。四十分钟的数学课，七次。'),
+  L('','我把笔盖扣上，声音有点响。')
+],next:'p2'};
+
+N.p2={bg:'classroom',lines:[
+  L('','下课铃响的时候，走廊里挤满了撑伞的人。'),
+  L('周牧','图书馆雨季结束前要清点藏书，缺人手。去不去？'),
+  L('','我本来想拒绝。'),
+  L('','可就在那一瞬间，我想起四楼靠窗那个位置——每天下午，总有人在画画。')
+],next:'p3'};
+
+N.p3={bg:'library',lines:[
+  L('','图书馆在四楼。梅雨季里，这里有旧纸和雨水混在一起的气味。'),
+  L('','靠窗的位置上，有人低着头在画画。'),
+  L('','铅笔划过纸面的声音很轻，比雨更轻。'),
+  L('苏晚','……你站在那里，已经三分钟了。'),
+  L('@me','抱歉，我以为你没发现。'),
+  L('苏晚','我发现了。'),
+  L('苏晚','只是没想到，你会先开口。')
+],choices:[
+  {t:'「你在画什么？」',aff:{su:2},next:'p4'},
+  {t:'什么也不说，坐到她对面',aff:{su:1},next:'p4'}
+]};
+
+N.p4={bg:'library',sp:'suwan',lines:[
+  L('','她把画本合上了，但我还是看见一角——纸上是一片灰蓝色的雨。'),
+  L('苏晚','画得不好。'),
+  L('苏晚','雨这种东西，画下来就死了。'),
+  L('@me','那你还画。'),
+  L('','她愣了一下，笔尖悬在纸上，落下一个很浅的点。'),
+  L('苏晚','……因为想留住它。'),
+  L('','她说这句话的时候抬眼看我。睫毛上有一点光。',{m:'close'}),
+  L('','她说这句话的时候没有抬头，只是把画本抱得更紧了一点。',{m:'normal'})
+],next:'p5'};
+
+N.p5={bg:'field',sp:'xiazhi',lines:[
+  L('','从图书馆出来，天居然短暂地放晴了。'),
+  L('','操场的塑胶跑道被雨冲得很亮，像铺了一层湿掉的绸子。'),
+  L('','有人还在跑。一圈，两圈——第三圈的时候，她终于停下来。'),
+  L('夏栀','喂——！那边那个！'),
+  L('夏栀','帮我按一下表！我数不过来了！'),
+  L('','她双手撑着膝盖喘气，马尾湿了一半，抬头笑的时候眼睛很亮。'),
+  L('@me','……十四分零二。'),
+  L('夏栀','你人还挺好的嘛。我叫夏栀，二班的。'),
+  L('@me','陈屿。'),
+  L('夏栀','记住了。以后我跑最后一圈，就找你按表。')
+],choices:[
+  {t:'「那你下次跑给我看。」',aff:{xia:2},next:'p5b'},
+  {t:'「先把水喝了。」',aff:{xia:1},next:'p5b'}
+]};
+
+N.p5b={bg:'classroom',lines:[
+  L('','星期一，班里来了个转学生。'),
+  L('','班主任在黑板上写了三个字：江栖。'),
+  L('江栖','江栖。从哈尔滨来。'),
+  L('','说完就没了。班主任愣了两秒，让她随便找个位置。'),
+  L('','她走到最后一排靠窗，把书包放下，然后就一直看着窗外。'),
+  L('','那天下午往窗外看的，多了一个人。')
+],next:'p6'};
+
+N.p6={bg:'classroom',sp:null,lines:[
+  L('','接下来的一个星期，雨没停过。'),
+  L('','我开始每天在图书馆待到六点。'),
+  L('','也开始每天在操场边多站十分钟。'),
+  L('','放学路上，我在便利店门口见过她一次——穿着店员围裙，低着头补货。'),
+  L('','她没抬头，我也没打招呼。'),
+  L('','有些事已经发生了，可我始终说不清，是从哪一刻开始的。')
+],next:'p6b'};
+
+N.p6b={bg:'rain',lines:[
+  L('','星期五放学，雨小了一点。'),
+  L('','我撑着伞走到校门口，然后停住了。'),
+  L('','左边屋檐下站着苏晚，抱着一本画册。'),
+  L('','右边台阶上坐着夏栀，正在绑鞋带。'),
+  L('','两个人几乎同时抬头看我。'),
+  L('夏栀','陈屿！正好，陪我去买瓶水。'),
+  L('苏晚','……你答应过，今天看画。'),
+  L('@me','（我答应过吗。）'),
+  L('','雨声忽然变得很大。')
+],choices:[
+  {t:'「先陪苏晚看画。」',aff:{su:2,xia:-1},next:'p6c'},
+  {t:'「先陪夏栀买水。」',aff:{xia:2,su:-1},next:'p6c'},
+  {t:'「一起吧，反正都在下雨。」',aff:{su:1,xia:1},next:'p6c'}
+]};
+
+N.p6c={bg:'classroom',lines:[
+  L('','梅雨第十九天，雨大到走廊上都是水。'),
+  L('','上午最后一节课，教室的灯坏了两排，老师干脆改成自习。'),
+  L('','周牧在最后一排打牌，被值日生记了名字、扣了班分。'),
+  L('','苏晚把窗关小了一点，怕雨飘进来打湿作业本。'),
+  L('','夏栀光着脚从后门溜进来，鞋拎在手里——一整个上午都泡透了。'),
+  L('夏栀','别看我。会好的。'),
+  L('','江栖又把窗推开一条缝，风灌进来，她好像很喜欢。'),
+  L('@me','……她刚关上，你又开。'),
+  L('江栖','闷。'),
+  L('','那天我第一次觉得，这间教室有点挤。'),
+  L('','不是人多——是有三个方向，同时占着我视线最好的位置。')
+],next:'p6d'};
+
+N.p6d={bg:'store',lines:[
+  L('','晚上九点半，我下楼买牛奶。'),
+  L('','便利店的门一开，风铃响了一下。'),
+  L('','收银台后面站着的，是江栖。'),
+  L('江栖','……你住这附近。'),
+  L('@me','嗯。三楼。'),
+  L('江栖','那以后会常遇到。'),
+  L('','她说这句话的语气，像在说天气。'),
+  L('江栖','我在这儿上夜班。六点到十一点。'),
+  L('@me','为什么上夜班。'),
+  L('江栖','……钱。'),
+  L('','她把牛奶扫过条码，动作熟得不像学生。'),
+  L('江栖','别跟班里说。'),
+  L('@me','为什么。'),
+  L('江栖','麻烦。'),
+  L('','她把找的零钱放在我手心里，手很凉。'),
+  L('江栖','谢谢光临。'),
+  L('','那天我拎着牛奶上楼，忽然明白——这句「谢谢光临」，原本是一句送客的话。')
+],next:'p6e'};
+
+N.p6e={bg:'rain',lines:[
+  L('','梅雨第二十天，放学时忽然下大。'),
+  L('','我在书包里翻出三样东西——一把折叠伞、一盒创可贴、一包纸巾。都是我妈塞的。'),
+  L('','那天它们全被借走了。'),
+  L('','伞给了站在门口的苏晚。她抱着画册，怕淋湿纸。'),
+  L('','创可贴给了跑完步的夏栀。她脚后跟磨破了，正拿胶布自己缠。'),
+  L('','纸巾给了蹲在屋檐下的江栖。她把泡湿的鞋垫按在纸上吸水。'),
+  L('','放学时我淋着雨回家，书包空了，伞也没了。'),
+  L('@me','（好像也不亏。）')
+],choices:[
+  {t:'明天再带三样。',aff:{su:1,xia:1,jiang:1},next:'p6f'},
+  {t:'明天只带自己的。',next:'p6f'}
+]};
+
+N.p6f={bg:'classroom',lines:[
+  L('','梅雨第二十一天，教室墙上贴了一张通知。'),
+  L('','「校刊《倒计时》专题招编辑，限高二，有意者到学习部报名。」'),
+  L('','通知右下角有一行打印出来的小字：'),
+  L('','「陈屿同学请务必参加。——学习部」'),
+  L('','周牧在我背后笑得很大声。'),
+  L('周牧','兄弟，你被点名了。'),
+  L('@me','我不认识学习部的人。'),
+  L('周牧','学习部长姓沈，年级第一。据说拒绝过三个告白，理由都是「日程已满」。'),
+  L('','放学后，我在走廊尽头的公告栏前看见了她。'),
+  L('','她把通知钉得很正，退后两步看了一遍，又往前挪了两毫米。'),
+  L('','然后她转身，看见我。'),
+  L('沈砚','陈屿。'),
+  L('沈砚','星期三，四点十分，图书馆三楼。'),
+  L('@me','……你怎么知道我一定来。'),
+  L('沈砚','因为我把你的名字加回来了。'),
+  L('沈砚','加回来的人，要负责。')
+],next:'p6g'};
+
+N.p6g={bg:'classroom',lines:[
+  L('','梅雨第二十二天，自习课。'),
+  L('','周牧用笔杆敲我的桌角。'),
+  L('周牧','你最近很奇怪。'),
+  L('@me','哪里奇怪。'),
+  L('周牧','以前你下课就趴着睡。现在一节课要看三次窗外。'),
+  L('@me','……'),
+  L('周牧','窗外到底有什么。'),
+  L('@me','雨。'),
+  L('周牧','雨有什么好看的。'),
+  L('','他自己也往窗外看了一眼，然后沉默了。'),
+  L('周牧','哦。'),
+  L('周牧','我懂了。'),
+  L('@me','你懂什么。'),
+  L('周牧','没什么。'),
+  L('','他把椅子转回去，过了一会儿又转回来。'),
+  L('周牧','老陈。'),
+  L('周牧','你要是犹豫，就选那个让你不敢看她的。'),
+  L('@me','……哪来的歪理。'),
+  L('周牧','我妈说的。')
+],next:'p6h'};
+
+N.p6h={bg:'classroom',lines:[
+  L('','那天上午，雨大得像要把整栋楼压下来。'),
+  L('','全班都往窗外看了一眼，然后又各自低下头。'),
+  L('','苏晚把收好的作业本压在书包最下面——她的纸不能湿。'),
+  L('','夏栀把窗关上，说风灌进来会感冒。其实她自己刚跑完步，T 恤还湿着。'),
+  L('','江栖把伞靠在桌腿上。黑色的，折得很整齐，像店里刚卖出去的那种。'),
+  L('','沈砚从门口经过，抱着一摞表格，往教室里看了一眼，走了。'),
+  L('','下课铃响的时候，我发现自己数过：今天一共看见她们四次。'),
+  L('','周牧在我旁边剥橘子。'),
+  L('周牧','你在数什么。'),
+  L('@me','没什么。'),
+  L('周牧','你数的时候，眼睛会往上飘一点。'),
+  L('','他把一半橘子塞给我。'),
+  L('周牧','酸。'),
+  L('@me','那你还给我。'),
+  L('周牧','酸的东西分给别人，就没那么酸了。')
+],choices:[
+  {t:'放学先去图书馆',aff:{su:2},next:'p6i'},
+  {t:'放学先去操场',aff:{xia:2},next:'p6i'},
+  {t:'放学先去便利店',aff:{jiang:2},next:'p6i'},
+  {t:'放学先去还那摞表格',aff:{shen:2},next:'p6i'}
+]};
+
+N.p6i={bg:'rain',lines:[
+  L('','那天晚上十一点，我在楼下等。'),
+  L('','我妈的班到十点半。她一般十一点零五分到路口。'),
+  L('','雨小了，路灯下面有一圈雾。'),
+  L('','十一点零八分，她的伞出现在拐角。'),
+  L('妈妈','怎么下来了。'),
+  L('@me','雨大。'),
+  L('妈妈','带了伞还站在雨里。'),
+  L('','她把伞往我这边偏了一点，动作很熟，像做过几百次。'),
+  L('','我们并排走回家。四层楼，声控灯一层一层亮。'),
+  L('妈妈','你最近像有心事。'),
+  L('@me','没有。'),
+  L('妈妈','你小时候撒谎，会先看一眼窗户。'),
+  L('','我没说话。'),
+  L('妈妈','不用告诉我是什么事。'),
+  L('妈妈','只是别一个人扛着，也别什么都等别人先说。'),
+  L('@me','……嗯。'),
+  L('','那天晚上我躺着听雨敲防盗窗。'),
+  L('','忽然觉得，我妈可能一直什么都知道。')
+],next:'p6j'};
+
+N.p6j={bg:'rain',lines:[
+  L('','另一个星期日下午，雨终于停了三个小时。'),
+  L('','我出了门，没有目的地。'),
+  L('','先走到图书馆。三楼那扇窗后面，苏晚趴在桌上睡着了，脸压着一本画册。'),
+  L('','又绕到学校后门。铁丝网那边，夏栀一个人在跑，跑道上只有她一个人的影子。'),
+  L('','最后走到那家便利店。江栖在擦玻璃门，擦到一半停下来，看着街上。'),
+  L('','三个地方，三种安静。'),
+  L('','我站在马路对面，一个也没有过去。'),
+  L('@me','（我在等什么。）'),
+  L('','后来我想明白了——我在等有人先看见我。')
+],next:'p6k'};
+
+N.p6k={bg:'classroom',lines:[
+  L('','那天下午，雷把整栋楼的电打没了。'),
+  L('','灯灭的一瞬间，全班「哇」了一声，然后安静下来。'),
+  L('','窗外的雨还在下，光很灰，人的脸都像隔着一层水。'),
+  L('','有人打开手机手电，光柱在墙上晃来晃去。'),
+  L('','苏晚把笔放下，很轻地舒了口气——她说她喜欢这种暗。'),
+  L('','夏栀在最后一排笑，说这比体育课好玩。'),
+  L('','江栖走到窗边，把窗推开一条缝，让风进来。'),
+  L('','沈砚站在门口，用手电照着走廊，说大家不要走动。'),
+  L('','周牧凑到我耳边，压低声音讲了个鬼故事。'),
+  L('周牧','……然后那个女生转过头，说：你怎么坐在我的位子上。'),
+  L('@me','……'),
+  L('','背后真的有人拍了我一下。'),
+  L('','回头，是夏栀。她笑得直不起腰。'),
+  L('夏栀','你脸都白了！')
+],next:'p7'};
+
+N.p7={bg:'classroom',lines:[
+  L('','星期六，雨停了半天。'),
+  L('','手机在桌上震了两下。'),
+  L('苏晚','……画室今天开放。你要来吗。'),
+  L('夏栀','下午有场测试赛！来给我按表！'),
+  L('','两条消息，隔了不到一分钟。'),
+  L('','窗外的云散开一条缝，光落在地板上，很窄的一条。')
+],choices:[
+  {t:'去画室',aff:{su:2},next:'p7a'},
+  {t:'去看比赛',aff:{xia:2},next:'p7b'},
+  {t:'哪儿都不去，在家睡了一天',next:'p7c'}
+]};
+
+N.p7a={bg:'artroom',sp:'suwan',lines:[
+  L('','美术教室在三楼最里面，门牌掉了漆。'),
+  L('','推门进去的时候，光从高窗斜下来，把空气里的灰尘照得发亮。'),
+  L('苏晚','……你来了。'),
+  L('@me','你说的画室，就是这里？'),
+  L('苏晚','嗯。周末没人。'),
+  L('','她面前支着一张画到一半的纸，颜色很淡，像还没决定要画什么。'),
+  L('苏晚','我常常在这里坐一下午，然后什么也画不出来。'),
+  L('@me','那为什么还来？'),
+  L('苏晚','因为回去了，也只能坐着。'),
+  L('','她说完，把一支笔递给我。'),
+  L('苏晚','……你试试。'),
+  L('','我画了一条歪掉的线。她看了很久，然后笑出声来。'),
+  L('','那是我第一次听见她的笑声，比她说话的声音高一点。')
+],next:'p8'};
+
+N.p7b={bg:'field',sp:'xiazhi',lines:[
+  L('','操场边只坐了三个人，都是田径队的。'),
+  L('','夏栀在起跑器上蹲下，回头看了一眼看台，看见我，抬手比了个「一」。'),
+  L('','枪响。'),
+  L('','她跑出去的时候，我几乎看不清她的脚是怎么落的。'),
+  L('','冲线，掐表——十二秒八。'),
+  L('夏栀','怎么样！'),
+  L('@me','比上次快了半秒。'),
+  L('夏栀','那是因为你在看。'),
+  L('','她说完自己也愣了一下，然后笑着来抢我手里的秒表。'),
+  L('夏栀','……这条不许记下来。')
+],next:'p8'};
+
+N.p7c={bg:'classroom',lines:[
+  L('','我在家睡了一整天。'),
+  L('','醒来的时候天已经黑了，手机里躺着两条未读。'),
+  L('苏晚','……今天画完了。'),
+  L('夏栀','你没来！我破纪录了！'),
+  L('','我盯着屏幕看了很久，最后回了一句「恭喜」。'),
+  L('','有些位置，空着一次，就再也坐不回去了。')
+],next:'p8'};
+
+N.p8={bg:'rain',lines:[
+  L('','雨又下起来了。'),
+  L('','那天晚上我站在阳台上，看着楼下的路灯在水里化开。'),
+  L('','我想起画室里那支递过来的笔。'),
+  L('','也想起跑道上那个回头看我的眼神。'),
+  L('','雨已经下了二十二天。'),
+  L('','我知道，有些话必须在下雨的时候说完。')
+],choices:[
+  {t:'我想再看一次她画画。',aff:{su:1},next:'s0'},
+  {t:'我想再听一次她数圈。',aff:{xia:1},next:'x0'},
+  {t:'我想知道，她每天在便利店等什么。',aff:{jiang:1},next:'y0'},
+  {t:'我想知道，她的表格里空着哪一格。',aff:{shen:1},next:'w0'},
+  {t:'谁都不想见。我想先把这学期过完。',next:'z0'}
+]};
+
+/* ---------- 苏晚线 ---------- */
+N.s0={chapter:'苏晚 · 雨的形状',next:'s1'};
+
+N.s1={bg:'library',sp:'suwan',lines:[
+  L('','星期四，我推开图书馆的门。'),
+  L('','她已经在靠窗的老位置上了。'),
+  L('苏晚','今天不整理书？'),
+  L('@me','整理完了。今天的活是——坐在这里。'),
+  L('苏晚','……那不是活。'),
+  L('@me','那是什么？'),
+  L('','她沉默了大概三秒，笔尖停在纸上。'),
+  L('苏晚','……随你。'),
+  L('','她低下头继续画。我抽了一本很久没人借的诗集，一页也没读进去。'),
+  L('','空气里只剩空调的声音、雨声，和她铅笔画过纸面的沙沙声。',{m:'normal'}),
+  L('','她的呼吸很轻。近到我能听见铅芯断掉的那一下「咔」。',{m:'close'})
+],choices:[
+  {t:'「我可以看你画吗？」',aff:{su:2},next:'s2'},
+  {t:'什么也不说，就这么坐着',aff:{su:1},next:'s2'}
+]};
+
+N.s2={bg:'library',sp:'suwan',lines:[
+  L('苏晚','……只准看这一页。'),
+  L('','纸上是雨。窗户上的雨，操场上的雨，还有一片被雨打歪的梧桐叶。'),
+  L('@me','你画得真好。'),
+  L('苏晚','不好。'),
+  L('苏晚','我画不好人。'),
+  L('@me','为什么？'),
+  L('苏晚','人一直在动。画下来，就变成尸体了。'),
+  L('@me','那你就一直画雨？'),
+  L('','她把铅笔转了半圈，笔尖点着纸上的一滴水痕。'),
+  L('苏晚','雨也在动。'),
+  L('','然后她笑了一下。很短，像一条被我抓住了尾巴的鱼。')
+],next:'s3'};
+
+N.s3={bg:'rain',sp:'suwan',lines:[
+  L('','星期五，雨大到必须撑伞。'),
+  L('','我走出校门的时候，看见她站在屋檐下。'),
+  L('苏晚','……伞坏了。'),
+  L('','她说这话时语气很平静，像在报告天气。'),
+  L('@me','一起走吧。'),
+  L('苏晚','……嗯。'),
+  L('','伞不大。我们隔着半个身位，谁也不说话。',{m:'normal'}),
+  L('','伞不大。她走在我左边，肩膀一次次碰到我的手臂，又一次次挪开。',{m:'close'}),
+  L('','后来她不挪了。',{m:'close'})
+],choices:[
+  {t:'把伞往她那边歪一点',aff:{su:2},next:'s3b'},
+  {t:'说点什么，打破沉默',aff:{su:1},next:'s3b'}
+]};
+
+N.s3b={bg:'rain',sp:'suwan',lines:[
+  L('','雨忽然大了。我们躲进路边一家旧书店的骑楼下。'),
+  L('','店里堆着过期的教辅、缺页的连环画，和一整排没人要的风景明信片。'),
+  L('苏晚','……这里好旧。'),
+  L('@me','旧才好。新的都太亮。'),
+  L('','她抬头看我一眼，然后走向最里面那排架子。'),
+  L('','抽出来一本九十年代的美术课本，纸已经黄了，边角卷起来。'),
+  L('苏晚','我小时候有一本一样的。'),
+  L('苏晚','我妈买给我的。她说画得好就给我买颜料。'),
+  L('@me','然后呢。'),
+  L('苏晚','然后我画了一整年。'),
+  L('苏晚','后来她算了一笔账，说颜料太贵了。'),
+  L('','她把书翻开，里面有一页被人用铅笔描过。'),
+  L('苏晚','……这个人也喜欢这一页。'),
+  L('','我问她要不要买。她摇头，说旧书会有别人的味道。'),
+  L('','然后她掏出速写本，把那页画了下来，用了整整二十分钟。'),
+  L('','雨停的时候，她的手指被铅笔染黑了一小块。')
+],choices:[
+  {t:'把那块铅笔印记在心里',aff:{su:2},next:'s4'},
+  {t:'「画完了？我看看。」',aff:{su:1},next:'s4'}
+]};
+
+N.s4={bg:'store',sp:'suwan',lines:[
+  L('','走到半路，雨忽然大得像有人在天上倒水。'),
+  L('','我们躲进路边一家便利店。'),
+  L('','收银台后的人在打瞌睡，冰柜嗡嗡地响。'),
+  L('苏晚','……你的右肩全湿了。'),
+  L('@me','没事。'),
+  L('苏晚','不是没事。'),
+  L('','她抬起手，用袖口擦了一下我肩上的水。动作很轻，像在给一幅画收尾。'),
+  L('','擦完她就收回手，把目光移回雨里。',{m:'normal'}),
+  L('','她的手没有立刻收回去。停在肩上，隔着校服，我感觉到她的指尖在抖。',{m:'close'}),
+  L('','我们买了两个热的东西，坐在窗边，看雨水在玻璃上往下爬。'),
+  L('苏晚','雨什么时候会停？'),
+  L('@me','预报说，下周三。'),
+  L('苏晚','……那还有六天。')
+],next:'s4b'};
+
+N.s4b={bg:'river',sp:'suwan',lines:[
+  L('','星期六，她约我去看一个画展。'),
+  L('','出来的时候天已经黄了，我们沿着江边走了很久。'),
+  L('苏晚','展厅最后一张，你看见了吗。'),
+  L('@me','那张全是空白的。'),
+  L('苏晚','嗯。标题叫《雨停之后》。'),
+  L('','她把手插在外套口袋里，走得很慢。'),
+  L('苏晚','我一直在想，雨停了以后该画什么。'),
+  L('@me','想出来了吗？'),
+  L('苏晚','没有。'),
+  L('','她抬头看了一会儿天，然后很小声地补了一句。'),
+  L('苏晚','……可能是因为，我还没见过雨停以后的样子。')
+],choices:[
+  {t:'「那就一起等雨停。」',aff:{su:2},next:'s4c'},
+  {t:'「画什么都行，你画得出来。」',aff:{su:1},next:'s4c'}
+]};
+
+N.s4c={bg:'rain',sp:null,lines:[
+  L('','那天晚上十点，她给我打电话。'),
+  L('','接通以后，先是一段很长很长的雨声。'),
+  L('苏晚','……不好意思。'),
+  L('@me','怎么了。'),
+  L('苏晚','没什么。就是……家里有点吵。'),
+  L('','那头传来隔着墙的说话声，压着，但一句句往上顶。'),
+  L('苏晚','我妈说，高三开始，画室那边就别去了。'),
+  L('苏晚','她算得很清楚。她说学美术，出来也就是教小孩画画。'),
+  L('@me','你怎么说。'),
+  L('苏晚','我说好。'),
+  L('','雨声填满了中间的空。'),
+  L('苏晚','我每次都是说好。说好了，就不用吵了。'),
+  L('','她把电话往窗边挪了一点，雨声更近了。'),
+  L('苏晚','陈屿，你会不会觉得我很没意思。')
+],choices:[
+  {t:'「不会。你是那种，慢慢来的人。」',aff:{su:2},next:'s5'},
+  {t:'「那你现在，先画一张给我。」',aff:{su:1},next:'s5'}
+]};
+
+N.s5={bg:'artroom',sp:'suwan',lines:[
+  L('','接下来三天，她没有出现在图书馆。'),
+  L('','第四天，我在美术教室找到她。'),
+  L('','她站在画架前，正在把一张画从上往下撕。'),
+  L('@me','苏晚！'),
+  L('','她停下手，纸已经被撕开了一半。'),
+  L('苏晚','……画坏了。'),
+  L('@me','哪里坏了？'),
+  L('苏晚','哪里都坏了。'),
+  L('','她低下头，声音很轻。'),
+  L('苏晚','我妈说，高三之前要停掉美术。'),
+  L('苏晚','她说，反正也不可能靠这个吃饭。'),
+  L('','窗外在下雨。她站在那里，像一张被水泡软的纸。')
+],choices:[
+  {t:'把她手里的画按住',aff:{su:2},next:'s6'},
+  {t:'「你妈说得也有道理。」',aff:{su:-1},next:'s6'}
+]};
+
+N.s6={bg:'river',sp:'suwan',lines:[
+  L('','雨停的那个傍晚，我约她去了河边。'),
+  L('','水面把整片天空摊开，橙色的，很晃眼。'),
+  L('苏晚','你约我来，是要说什么？'),
+  L('@me','……你还要不要画。'),
+  L('','她愣了很久。'),
+  L('苏晚','我不知道。'),
+  L('苏晚','如果最后画不成，那现在画，是不是很蠢。'),
+  L('@me','你画雨的时候，也没想过雨会不会停吧。'),
+  L('','她转过头看我，眼睛在夕阳里亮得有点过分。'),
+  L('苏晚','……你怎么知道。'),
+  L('@me','因为你每次都画到最后一分钟。'),
+  L('','她低下头，笑了一下，然后把手里的画本抱紧。'),
+  L('苏晚','那我再画最后一次。'),
+  L('苏晚','画完给你看。')
+],choices:[
+  {t:'「我等着。」',aff:{su:3},next:'s6b'},
+  {t:'「别画了，反正也没用。」',aff:{su:0},next:'s6b'}
+]};
+
+N.s6b={bg:'artroom',sp:'suwan',lines:[
+  L('','画展前一夜，她把最后一张画卷起来，塞进我怀里。'),
+  L('苏晚','这张你拿着。'),
+  L('@me','为什么。'),
+  L('苏晚','因为我怕明天会想撕掉它。'),
+  L('','画的是雨。很普通的一场雨，图书馆的窗，窗上有水痕。'),
+  L('@me','这张不撕。'),
+  L('苏晚','……你说不撕，我就不撕。'),
+  L('','她说完自己愣了一下，好像没料到会说出这句话。'),
+  L('苏晚','陈屿。'),
+  L('苏晚','我以前画画，是为了让我妈认可。'),
+  L('苏晚','后来是为了不让自己空着。'),
+  L('苏晚','现在好像……是为了给一个人看。')
+],choices:[
+  {t:'「那就一直给我看。」',aff:{su:2},next:'s6c'},
+  {t:'「给所有人看也行。」',aff:{su:1},next:'s6c'}
+]};
+
+N.s6c={bg:'artroom',sp:'suwan',modeOnly:'close',next:'s7',lines:[
+  L('','那天傍晚，美术教室的灯忽然灭了。'),
+  L('','整栋楼只剩走廊尽头的应急灯，橘色的，很暗。'),
+  L('苏晚','……别动。'),
+  L('@me','怎么了。'),
+  L('苏晚','我眼睛还没适应。'),
+  L('','她的声音在很近的地方。'),
+  L('','然后一只手找到我的手腕，指尖有碳粉，凉的。'),
+  L('苏晚','你在这儿。'),
+  L('','她没有松手。'),
+  L('','过了很久，她才往前半步，额头抵在我肩上，慢慢靠稳。'),
+  L('苏晚','我从小就怕黑。'),
+  L('苏晚','但今天好像不太怕。'),
+  L('','她抬起头，黑暗里只看得见一点轮廓。'),
+  L('苏晚','……我可以吗。'),
+  L('@me','可以什么。'),
+  L('','她没有回答，只是踮起来。'),
+  L('','很轻的一下，像笔尖落在纸上。然后她退开，把脸埋回我肩上，很久没有动。'),
+  L('苏晚','……画完了。'),
+  L('@me','什么画完了。'),
+  L('苏晚','刚才那一下。'),
+  L('苏晚','我记住了。')
+]};
+
+N.s7={bg:'roof',sp:'suwan',lines:[
+  L('','雨季快结束的那天，她让我上天台。'),
+  L('','地面还没干，铁网围栏上挂着一排水珠。'),
+  L('苏晚','我说过，画完给你看。'),
+  L('','一页，两页，三十页。'),
+  L('','全是雨。'),
+  L('','差一点我就以为，她只是在画雨。'),
+  L('','翻到最后一页的时候，我停住了。'),
+  L('','那上面有一个人。撑着伞，站在教学楼外的走廊里。'),
+  L('苏晚','……我说过我画不好人。'),
+  L('苏晚','所以我画了很多次。'),
+  L('苏晚','一直画到，他终于不像尸体。'),
+  L('苏晚','这是最后一次。以后……可能就不画了。')
+],choices:[
+  {t:'「那我可以一直站着不动吗？」',aff:{su:3},next:function(){return state.aff.su>=19?'sgt':'sg';}},
+  {t:'「你画得很好，留着吧。」',aff:{su:0},next:'sn'}
+]};
+
+N.sg={bg:'roof',sp:'suwan',lines:[
+  L('苏晚','……你知道自己在说什么吗。'),
+  L('@me','知道。'),
+  L('','她把画本合上，抱在怀里，像抱着什么很轻、又很重的东西。'),
+  L('苏晚','那你别动。'),
+  L('','她走近一步。天台上的风把她的头发吹起来，又落下去。'),
+  L('','她踮起脚，在我嘴角很快地碰了一下，然后退开半步。耳朵红透了。',{m:'close'}),
+  L('','她伸出手，很慢地，握住了我的手腕。',{m:'normal'}),
+  L('苏晚','我妈那边……我会自己去说。'),
+  L('苏晚','不是因为你说了什么。'),
+  L('苏晚','是因为我还没画完。'),
+  L('','雨季在第二天结束。'),
+  L('','她的画本翻开了新的一页，上面是空的，什么都没有。'),
+  L('苏晚','下一页画什么，你决定。')
+],end:{code:'su_good',label:'ENDING A',title:'雨季之后',
+  desc:'她把「留住」这件事，终于从纸上搬到了现实里。雨季结束以后，她开始画人，第一个模特是你。',
+  epi:'九月开学，美术教室的窗台上多了一摞画纸，最上面那张画着一个人站在雨里，没有撑伞。她开始在每张画的角落写日期，从梅雨结束那天算起，一天一张。'}};
+
+N.sn={bg:'roof',sp:'suwan',lines:[
+  L('苏晚','……谢谢。'),
+  L('','她把画本收进书包，动作很慢，很仔细。'),
+  L('苏晚','我一直以为，只要画得够好，就能把想留住的东西留住。'),
+  L('苏晚','后来才发现，纸是留不住雨的。'),
+  L('','雨季在第二天结束了。'),
+  L('','她依然每天来图书馆，依然坐在靠窗的位置。'),
+  L('','只是那之后，她的画里再没有出现过人。'),
+  L('','美术教室的门锁上了。听说是家里办的。')
+],end:{code:'su_normal',label:'ENDING B',title:'未寄出的信',
+  desc:'她把你画进了本子的最后一页，却没有把那一页交给你。有些话，最后只留在了纸上。',
+  epi:'那本画册被留在了美术教室的柜子里，和一堆用剩的颜料放在一起。后来有人清柜子，翻到最后一页，看见一个男生的侧脸，线条很轻，像怕被谁发现。'}};
+
+N.sgt={bg:'roof',sp:'suwan',lines:[
+  L('苏晚','……你知道自己在说什么吗。'),
+  L('@me','知道。我一直站着。'),
+  L('','她没有动，只是看着我，看了很久。'),
+  L('苏晚','从你第一次站在我背后三分钟开始。'),
+  L('苏晚','我就知道，这个人会一直站着。'),
+  L('','她把画本塞进我手里，翻到最后一页。'),
+  L('','那上面不是雨，也不是走廊。'),
+  L('','是一间美术教室，两个人在画同一张纸。'),
+  L('','画上的人没有脸。但我知道那是谁。'),
+  L('苏晚','这一张，我画完了。'),
+  L('','她踮起脚。这一次没有退开。',{m:'close'}),
+  L('','她伸出手，十指扣住了我的。',{m:'normal'}),
+  L('苏晚','雨停了。'),
+  L('苏晚','我们去看真的雨停以后，是什么样子。')
+],end:{code:'su_true',label:'TRUE END',title:'雨的形状',
+  desc:'她终于把「雨停之后」画了出来——画里是两个人，在同一张纸上。这一页没有收进画本，因为它还在继续。',after:'sa0'}};
+
+/* ---------- 苏晚 · 后日谈 ---------- */
+N.sa0={chapter:'八月 · 画室的夏天',next:'sa1'};
+N.sa1={bg:'artroom',sp:'suwan',lines:[
+  L('','八月，暑假过了一半。'),
+  L('','学校空得只剩蝉声，美术教室的风扇转起来会响。'),
+  L('','她没去外面的集训班。她妈只松了一件事：文化课不许掉，专业考自己去考。'),
+  L('苏晚','所以我每天九点来，画到下午四点。'),
+  L('@me','一个人？'),
+  L('苏晚','……现在不是了。'),
+  L('','她把一张纸推过来，上面画着一扇窗。'),
+  L('苏晚','你先坐着，别动。'),
+  L('@me','为什么要画我。'),
+  L('苏晚','因为你很难画。'),
+  L('苏晚','一坐下来就发呆的人，最难画。')
+],next:'sa2'};
+
+N.sa2={bg:'river',sp:'suwan',lines:[
+  L('','傍晚，我们在河边坐着，她把画本摊在我腿上。'),
+  L('','一页一页，全是雨。'),
+  L('','同一个角度——图书馆的窗，画了二十三次。'),
+  L('@me','为什么都是这扇窗。'),
+  L('苏晚','因为我第一次看见你，是从这扇窗看出去的。'),
+  L('','最后一页是空的。'),
+  L('苏晚','这一页我留着。'),
+  L('苏晚','等明年这个时候，再画。'),
+  L('','她把画本合上，压在我膝盖上，然后靠了过来。',{m:'normal'}),
+  L('','她把额头靠在我肩上，很轻，像怕把画压皱。',{m:'close'}),
+  L('苏晚','陈屿。'),
+  L('苏晚','明年梅雨，你还在这扇窗后面吗。'),
+  L('@me','在。'),
+  L('','她没再说话。河水把那天的太阳，慢慢地拖了下去。')
+],end:{code:'su_after',label:'AFTER',title:'画室的夏天',
+  desc:'二十三张雨，一页空白。她说要留到明年，其实是在说——明年她还会在。',
+  epi:'第二年梅雨来的时候，那扇窗后面确实还坐着人。她的画被贴在学校走廊尽头，标题只有两个字：《窗》。有人问她画的是谁，她说「一个很好画的人」。那年她的专业考过了线，文化课也刚好够。她妈没再提过「教小孩画画」这句话。'}};
+
+/* ---------- 夏栀线 ---------- */
+N.x0={chapter:'夏栀 · 第八圈',next:'x1'};
+
+N.x1={bg:'field',sp:'xiazhi',lines:[
+  L('','星期二的傍晚，操场只剩一个人。'),
+  L('','她跑到第七圈才停。'),
+  L('夏栀','表——！'),
+  L('@me','十四分零二。'),
+  L('夏栀','慢了。'),
+  L('@me','……你刚跑完第七圈。'),
+  L('夏栀','所以要更快。'),
+  L('','她仰起头灌水，喉咙动得很快，汗顺着下颌线滑下去。')
+],choices:[
+  {t:'「你在追什么？」',aff:{xia:2},next:'x2'},
+  {t:'「先坐下来喘口气。」',aff:{xia:1},next:'x2'}
+]};
+
+N.x2={bg:'field',sp:'xiazhi',lines:[
+  L('夏栀','……不知道。'),
+  L('夏栀','就是不敢停。'),
+  L('','她把水瓶拧紧，坐在看台台阶上，两条腿垂着晃。'),
+  L('夏栀','停下来的时候，会听见很多声音。'),
+  L('@me','什么声音？'),
+  L('夏栀','……没什么。'),
+  L('','她笑了一下，把话题拐到别的地方去了。')
+],next:'x2b'};
+
+N.x2b={bg:'field',sp:'xiazhi',lines:[
+  L('','第二天早上五点四十，我被电话吵醒。'),
+  L('夏栀','操场。十分钟。'),
+  L('@me','……现在几点。'),
+  L('夏栀','五点四十一。你迟到了。'),
+  L('','我到的时候，天刚亮，跑道上有一层薄雾。'),
+  L('','她已经跑完了两圈，正在压腿。'),
+  L('夏栀','来，跟着我。慢跑就行。'),
+  L('@me','我不跑步。'),
+  L('夏栀','那你走。我跑完八圈，你走完八圈。'),
+  L('','结果我走了六圈就停了。她跑完第八圈，走到我旁边，弯着腰喘。'),
+  L('夏栀','……你是不是很久没动过。'),
+  L('@me','体育课以外没有。'),
+  L('夏栀','怪不得。'),
+  L('','她抬头看我，头发湿了一半，眼睛却很亮。'),
+  L('夏栀','以后这个点，我都在。'),
+  L('夏栀','你爱来不来。')
+],choices:[
+  {t:'「那我明天还来。」',aff:{xia:2},next:'x3'},
+  {t:'「五点四十太早了。」',aff:{xia:1},next:'x3'}
+]};
+
+N.x3={bg:'rain',sp:'xiazhi',lines:[
+  L('','星期五，雨大到连跑道都看不见。'),
+  L('','我在便利店门口躲雨。'),
+  L('','然后一个人抱着书包冲了过来。'),
+  L('夏栀','啊啊啊——！'),
+  L('','她一头扎进屋檐下，头发全湿了，乱七八糟地贴在脸上。'),
+  L('夏栀','……别看我。'),
+  L('@me','怎么了？'),
+  L('夏栀','打雷。'),
+  L('','又一道雷。她背过身去，肩膀绷得很紧。',{m:'normal'}),
+  L('','又一道雷。她整个人缩了一下，抓住我的袖子，手指扣得很紧。',{m:'close'}),
+  L('','然后她没有松开。',{m:'close'})
+],choices:[
+  {t:'把外套脱下来披给她',aff:{xia:2},next:'x4'},
+  {t:'站到她和雷声之间，说点别的',aff:{xia:1},next:'x4'}
+]};
+
+N.x4={bg:'store',sp:'xiazhi',lines:[
+  L('','我们买了两个热包子，坐在便利店靠窗的位置。'),
+  L('夏栀','我小时候一个人在家。停电，打雷。'),
+  L('夏栀','我数雷声，从一数到一百。'),
+  L('夏栀','数完了，还是没人回来。'),
+  L('@me','……'),
+  L('夏栀','所以我现在跑得很快。'),
+  L('夏栀','跑起来就听不见了。'),
+  L('','她说完就低头咬包子，热气把她的脸糊得看不清。',{m:'normal'}),
+  L('','她把剩下的半个包子塞给我，然后很自然地靠过来，把额头抵在我肩上。',{m:'close'}),
+  L('','头发上有雨水和洗发水的味道。',{m:'close'})
+],next:'x4b'};
+
+N.x4b={bg:'river',sp:'xiazhi',lines:[
+  L('','吃完夜宵，她非要沿着江边再走一段。'),
+  L('夏栀','我跟你说，我爸妈离婚三年了。'),
+  L('@me','……'),
+  L('夏栀','我妈在杭州，我爸在浦东。谁都不太管我。'),
+  L('夏栀','所以我很会自己过日子。'),
+  L('','她踢了一脚路边的小石子，石子滚进黑漆漆的江水里。'),
+  L('夏栀','就是有时候，会很吵。'),
+  L('@me','什么很吵？'),
+  L('夏栀','脑子里。'),
+  L('','她转过头笑，眼睛在路灯下亮亮的。')
+],choices:[
+  {t:'「那我陪你说话。」',aff:{xia:2},next:'x4c'},
+  {t:'「吵的时候就去跑两圈。」',aff:{xia:1},next:'x4c'}
+]};
+
+N.x4c={bg:'field',sp:'xiazhi',lines:[
+  L('','第二天中午，她把我叫到看台最上面一排。'),
+  L('','太阳很大，却还在下雨——上海的雨有时候就这么不讲道理。'),
+  L('夏栀','我爸妈昨天签字了。'),
+  L('@me','签什么。'),
+  L('夏栀','离婚。'),
+  L('','她说得很轻松，像在报一个成绩。'),
+  L('夏栀','房子归我妈。我跟我妈。'),
+  L('夏栀','七月我就搬，搬到浦东去。'),
+  L('@me','……那你还在这儿跑吗。'),
+  L('夏栀','跑啊。坐地铁四十分钟。'),
+  L('','她拧开水瓶，喝了一口，又拧上。'),
+  L('夏栀','我跟你说这个，不是要你安慰我。'),
+  L('夏栀','我就是……不想只有我一个人知道。'),
+  L('','跑道上有人在起跑，枪声很闷。'),
+  L('夏栀','市运会六月二十八号。')
+],choices:[
+  {t:'「那天我一定到。哪条道，我都看得见。」',aff:{xia:2},next:'x5'},
+  {t:'「四十分钟，我给你算过表。」',aff:{xia:1},next:'x5'}
+]};
+
+N.x5={bg:'field',sp:'xiazhi',lines:[
+  L('','第二天训练，她没来。'),
+  L('','第三天，她坐在看台上，右脚踝缠着绷带。'),
+  L('夏栀','……扭了一下。医生说两周。'),
+  L('@me','两周后就是市运会。'),
+  L('夏栀','嗯。'),
+  L('','她低头看着跑道，眼睛没有焦点。'),
+  L('夏栀','陈屿，我跟你说件事。'),
+  L('夏栀','其实我不是怕输。'),
+  L('夏栀','我是怕跑完之后，终点那边一个人都没有。'),
+  L('','风把她的马尾吹起来，又落下去。')
+],choices:[
+  {t:'「那我站在终点。」',aff:{xia:3},next:'x5b'},
+  {t:'「两周而已，你恢复得快。」',aff:{xia:1},next:'x5b'}
+]};
+
+N.x5b={bg:'field',sp:'xiazhi',lines:[
+  L('','市运会前一天，她把接力棒塞给我。'),
+  L('夏栀','拿着。明天我要用的时候你给我。'),
+  L('@me','你自己不会带？'),
+  L('夏栀','我怕我紧张，会掉。'),
+  L('','那根棒子是铝的，握久了有点温。'),
+  L('夏栀','陈屿，我跟你说个事。'),
+  L('夏栀','我从小到大，跑过很多次。'),
+  L('夏栀','每次起跑之前，我都在想同一件事——'),
+  L('夏栀','跑完之后，会不会有人在那儿。'),
+  L('','她低头看自己的鞋，鞋带系了两遍。'),
+  L('夏栀','明天你别迟到。'),
+  L('夏栀','就这一件事。')
+],choices:[
+  {t:'「我提前一小时到。」',aff:{xia:2},next:'x5c'},
+  {t:'「我不迟到。」',aff:{xia:1},next:'x5c'}
+]};
+
+N.x5c={bg:'field',sp:'xiazhi',modeOnly:'close',next:'x6',lines:[
+  L('','训练结束后下雨，我们躲在器材室的雨棚下面。'),
+  L('','她头发全湿了，一甩，水珠溅了我一脸。'),
+  L('夏栀','哎，你躲什么。'),
+  L('@me','你故意的。'),
+  L('夏栀','嗯。'),
+  L('','她笑得肩膀都在抖，然后忽然不笑了。'),
+  L('','雨声很大，铁皮棚被敲得咚咚响。'),
+  L('夏栀','陈屿。'),
+  L('夏栀','我今天跑了十二秒六。'),
+  L('@me','我知道。'),
+  L('夏栀','不是。'),
+  L('夏栀','我是说——我跑完的时候，第一个想看见的人是你。'),
+  L('','她往前走一步，抱住我的腰，把脸埋在我胸口，抱得很紧。'),
+  L('','她的心跳隔着湿掉的 T 恤传过来，快得像还在跑。'),
+  L('','过了一会儿她抬起头，踮了一下，又觉得不够高，索性抓住领口把我拉下来。'),
+  L('','她咬了一下我的下唇，很轻，像在闹，然后又亲了一下，这次不轻。'),
+  L('夏栀','……这下公平了。'),
+  L('@me','什么公平。'),
+  L('夏栀','我咬你一次，你欠我一次。')
+]};
+
+N.x6={bg:'field',sp:'xiazhi',lines:[
+  L('','市运会那天，天很热，跑道被晒得发白。'),
+  L('','她站在第四棒的交接区，脚踝上还缠着绷带。'),
+  L('','教练在犹豫要不要换人。'),
+  L('','她看了我一眼。我说不出话，只把秒表举起来。'),
+  L('夏栀','……看好了。'),
+  L('','枪响。第三棒把接力棒递过来的时候，她已经跑起来了。'),
+  L('','我掐表的手在抖。'),
+  L('','冲线——十二秒六。'),
+  L('','她跪在跑道上，抬头找的第一个人是我。'),
+  L('夏栀','……你在。'),
+  L('@me','我说过我会在。')
+],next:'x7'};
+
+N.x7={bg:'roof',sp:'xiazhi',lines:[
+  L('','雨季最后一个晚上，她把我叫到天台。'),
+  L('夏栀','我今天没跑。'),
+  L('@me','为什么？'),
+  L('夏栀','想试试停下来，会听见什么。'),
+  L('','下面的城市亮着一格一格的灯。风把她的马尾吹得乱七八糟。'),
+  L('夏栀','听见了。'),
+  L('夏栀','心跳。'),
+  L('夏栀','太吵了。'),
+  L('夏栀','……陈屿，我问你一个问题。'),
+  L('夏栀','如果我不跑了，你还会不会站在终点。')
+],choices:[
+  {t:'「不管你跑不跑，我都在。」',aff:{xia:3},next:function(){return state.aff.xia>=19?'xgt':'xg';}},
+  {t:'「跑得那么快，迟早会累的。」',aff:{xia:0},next:'xn'}
+]};
+
+N.xg={bg:'roof',sp:'xiazhi',lines:[
+  L('夏栀','……你知道停下来有多难吗。'),
+  L('@me','知道。'),
+  L('夏栀','那你要负责。'),
+  L('','她转过身，一步一步走近，最后停在一步之外。'),
+  L('','她低下头，在我肩膀上很轻地咬了一下，像在确认什么东西真的存在。',{m:'close'}),
+  L('','然后她抬起头，眼睛很亮。',{m:'close'}),
+  L('','她伸出手，勾住了我的小指。',{m:'normal'}),
+  L('夏栀','以后我跑最后一圈，你得在终点站着。'),
+  L('夏栀','不许迟到。'),
+  L('夏栀','……也不许先走。'),
+  L('','雨季结束的那天，她第一次没有跑第八圈。')
+],end:{code:'xia_good',label:'ENDING C',title:'终点以后',
+  desc:'她跑了很多年，第一次知道终点可以站着一个人。从此她跑最后一圈的时候，会先回头看一眼。',
+  epi:'秋天校运会，她跑最后一圈的时候真的回头了。看台上人很多，她一眼就找到那个举着水瓶、站得最不整齐的人。那天她没破纪录，冲线的时候却在笑。'}};
+
+N.xgt={bg:'roof',sp:'xiazhi',lines:[
+  L('夏栀','……你知道停下来有多难吗。'),
+  L('@me','知道。所以我在这儿。'),
+  L('','她低头笑了一下，然后又抬起头。'),
+  L('夏栀','陈屿，你听着。'),
+  L('夏栀','我跑了很多年，从来没在终点看见过人。'),
+  L('夏栀','所以我一冲线就转身，假装不在乎。'),
+  L('@me','现在呢。'),
+  L('夏栀','现在……'),
+  L('','她抓住我的手腕，把秒表按停了。'),
+  L('夏栀','现在我不想看表了。'),
+  L('','她踮起脚，在我嘴唇上很轻地碰了一下。',{m:'close'}),
+  L('','她把额头抵在我肩上，很久没有动。',{m:'normal'}),
+  L('夏栀','从今天起，终点线上要一直有人。'),
+  L('夏栀','……不许换班。')
+],end:{code:'xia_true',label:'TRUE END',title:'起跑线',
+  desc:'她终于跑到了一个不需要看表的终点。秒表停在那儿，两个人都没有再动。',after:'xa0'}};
+
+/* ---------- 夏栀 · 后日谈 ---------- */
+N.xa0={chapter:'七月 · 四十分钟',next:'xa1'};
+N.xa1={bg:'field',sp:'xiazhi',lines:[
+  L('','七月十二号，她搬家前十天。'),
+  L('','早上五点二十，天刚亮，塑胶跑道还带着夜里的凉。'),
+  L('夏栀','来都来了，跑一圈。'),
+  L('@me','我说过我不跑。'),
+  L('夏栀','那你站着。'),
+  L('','她跑了八圈。第八圈经过我面前的时候，抬手比了个「一」。'),
+  L('夏栀','八圈，四分五十三。'),
+  L('@me','谁给你掐的表。'),
+  L('夏栀','你啊。'),
+  L('','她把秒表塞回我手里。'),
+  L('夏栀','以后也归你。')
+],next:'xa2'};
+
+N.xa2={bg:'rain',sp:'xiazhi',lines:[
+  L('','七月底，我陪她坐了一次去浦东的地铁。'),
+  L('','四十分钟，十一站。'),
+  L('夏栀','以后我每天五点半起。'),
+  L('夏栀','五点五十那班车，人少，能坐着。'),
+  L('@me','六点四十到学校？'),
+  L('夏栀','正好赶早训。'),
+  L('','她把耳机分了一只给我。'),
+  L('夏栀','这首歌我听了三年。'),
+  L('夏栀','以前听的时候，觉得跑道特别长。'),
+  L('夏栀','现在觉得——也还好。'),
+  L('','车过江的时候，窗外全是水汽。她靠过来，把耳朵贴在我肩上，闭着眼睛。',{m:'close'}),
+  L('','她把手伸过来，很自然地扣住我的手指。',{m:'normal'}),
+  L('夏栀','到站叫我。'),
+  L('@me','睡吧。')
+],next:'xa3'};
+
+N.xa3={bg:'field',sp:'xiazhi',lines:[
+  L('','开学第一天，我在操场边看见她跑过来。'),
+  L('','鞋是新的，马尾剪短了一点，跑起来的节奏和以前一样。'),
+  L('夏栀','陈屿！今天第几圈！'),
+  L('@me','第一圈。'),
+  L('夏栀','那还早。'),
+  L('','她跑远了，又回头喊了一句。'),
+  L('夏栀','终点那边——你站好了！'),
+  L('','我举起秒表，按下开始。')
+],end:{code:'xia_after',label:'AFTER',title:'四十分钟',
+  desc:'十一站，四十分钟。她每天多花八十分钟，只为了跑一条有人的跑道。',
+  epi:'整个高三，她没迟到过一次早训。冬天最冷的那几周，五点五十的车厢里只有她和卖早点的阿姨。她的成绩一路往上，最后被一所体育学院提前看中。教练问她为什么每天从浦东赶过来，她说：「因为这边终点有人。」'}};
+
+N.xn={bg:'roof',sp:'xiazhi',lines:[
+  L('夏栀','……嗯。是挺累的。'),
+  L('','她笑了一下，转过去看城市的灯。'),
+  L('夏栀','那就继续跑吧。'),
+  L('','雨季结束之后，她在市里的比赛拿了第一。'),
+  L('','我站在终点，举着秒表。'),
+  L('','她冲过来，没有停。'),
+  L('','第八圈的时候她终于慢下来，但没有看我。')
+],end:{code:'xia_normal',label:'ENDING D',title:'永远的第八圈',
+  desc:'她把所有说不出口的话，都换算成了速度。终点线上少了一个人，于是她又多跑了一圈。',
+  epi:'十一月她在区里的比赛拿了第一，成绩贴在公告栏上。她路过时没停，只是走到那个弯道站了一会儿——那里没有人等她，白线还是缺了一小块。'}};
+
+/* ---------- 江栖线 ---------- */
+N.y0={chapter:'江栖 · 深夜便利店',next:'y1'};
+
+N.y1={bg:'store',sp:'jiangqi',lines:[
+  L('','星期四晚上十点，我又路过那家便利店。'),
+  L('','门口那根灯管坏了一根，明明灭灭。'),
+  L('','她站在收银台后面，正在把过期的饭团往箱子里放。'),
+  L('江栖','……你怎么在这儿。'),
+  L('@me','买水。'),
+  L('江栖','这个点买水。'),
+  L('@me','嗯。'),
+  L('','她看了我三秒，把箱子往旁边挪了挪。'),
+  L('江栖','水在第三排。')
+],choices:[
+  {t:'「你为什么在这儿打工？」',aff:{jiang:2},next:'y2'},
+  {t:'买了水，坐在窗边不走',aff:{jiang:1},next:'y2'}
+]};
+
+N.y2={bg:'store',sp:'jiangqi',lines:[
+  L('江栖','不想回家。'),
+  L('@me','……'),
+  L('江栖','家里在装修。很吵。'),
+  L('','她说得太自然了，自然到我一时分不清是不是真的。'),
+  L('江栖','你不用露出这种表情。'),
+  L('@me','什么表情。'),
+  L('江栖','那种「我要不要安慰你」的表情。'),
+  L('','她把最后一盒饭团丢进箱子，拍了拍手。'),
+  L('江栖','我在哈尔滨的时候，也是这样。'),
+  L('江栖','换过三个城市，四个学校。'),
+  L('江栖','所以我不太会留东西。'),
+  L('','她指了指自己的书包。'),
+  L('江栖','一个包就能装完。')
+],next:'y2b'};
+
+N.y2b={bg:'store',sp:'jiangqi',lines:[
+  L('','十点半，店里只剩冰柜的嗡嗡声。'),
+  L('江栖','你还不走。'),
+  L('@me','等雨小一点。'),
+  L('江栖','骗人。外面没下。'),
+  L('','她把抹布丢给我。'),
+  L('江栖','擦货架。第三层到第五层。'),
+  L('@me','我是顾客。'),
+  L('江栖','顾客不会坐一个半小时。'),
+  L('','我擦到第四层的时候，她开始算当天的账。'),
+  L('','纸上一行一行，字很小，写得很整齐。'),
+  L('江栖','我在攒钱。'),
+  L('@me','攒来干什么。'),
+  L('江栖','买一张不用家里的车票。'),
+  L('','她说完，把笔盖上，好像这句话已经说得太多了。'),
+  L('江栖','擦完就回去。明天有周测。')
+],choices:[
+  {t:'「那车票，买到哪儿？」',aff:{jiang:2},next:'y3'},
+  {t:'继续擦，把第五层也擦完',aff:{jiang:1},next:'y3'}
+]};
+
+N.y3={bg:'rain',sp:'jiangqi',lines:[
+  L('','十一点，她下班。外面在下雨。'),
+  L('江栖','你先走吧。我等雨小一点。'),
+  L('@me','我带了伞。'),
+  L('','她看了看伞，又看了看我。'),
+  L('江栖','……那就走一段。'),
+  L('','伞下很挤。她走得很直，肩膀没有碰到我。',{m:'normal'}),
+  L('','伞下很挤。她的手臂贴着我，凉得像刚从冰柜里拿出来的东西。',{m:'close'}),
+  L('江栖','陈屿。'),
+  L('@me','嗯？'),
+  L('江栖','这个学期结束，我就走了。'),
+  L('@me','……走？'),
+  L('江栖','回哈尔滨。户口在那边。'),
+  L('','雨点打在伞面上，声音很密。')
+],choices:[
+  {t:'「那你还会回来吗。」',aff:{jiang:2},next:'y4'},
+  {t:'「还有三个月。」',aff:{jiang:1},next:'y4'}
+]};
+
+N.y4={bg:'river',sp:'jiangqi',lines:[
+  L('','星期六，我约她去了江边。'),
+  L('','她说她不喜欢江，因为水一直在动，看着累。'),
+  L('江栖','你为什么总跟着我。'),
+  L('@me','因为你在便利店站到十一点。'),
+  L('江栖','……'),
+  L('','她把外套的领子竖起来。'),
+  L('江栖','我习惯了。反正每次走的时候，也没人送。'),
+  L('@me','那这次呢。'),
+  L('','她愣了一下，转头看我。'),
+  L('江栖','你这个人，说话很麻烦。'),
+  L('','风把江面吹皱，灯光碎成一片。'),
+  L('江栖','……这次可能不一样。')
+],choices:[
+  {t:'「那就让这次不一样。」',aff:{jiang:3},next:'y4b'},
+  {t:'「习惯了也没什么不好。」',aff:{jiang:0},next:'y4b'}
+]};
+
+N.y4b={bg:'store',sp:'jiangqi',lines:[
+  L('','接下来两天，便利店的灯一直亮着，人却换了。'),
+  L('','第三天晚上，我在店里看见了她——脸色白得吓人，还在扫码。'),
+  L('@me','你发烧了。'),
+  L('江栖','……没有。'),
+  L('@me','你手在抖。'),
+  L('','她愣了一下，把扫码枪放下。'),
+  L('江栖','三十八度七。'),
+  L('@me','回去。'),
+  L('江栖','没人替班。'),
+  L('','那天我在店里替她站了两个小时。'),
+  L('','不会用收银机，把两包烟扫成了一包，被顾客骂了一顿。'),
+  L('','她坐在后面的小板凳上，抱着膝盖看我手忙脚乱，笑得停不下来。'),
+  L('江栖','……你这个人。'),
+  L('江栖','真的很不会做事。'),
+  L('@me','那你还笑。'),
+  L('江栖','嗯。'),
+  L('','她低下头，声音很轻。'),
+  L('江栖','因为很久没有人替我站着。')
+],choices:[
+  {t:'「以后没人的时候，叫我。」',aff:{jiang:2},next:'y4c'},
+  {t:'把她的外套盖在她身上',aff:{jiang:1},next:'y4c'}
+]};
+
+N.y4c={bg:'store',sp:'jiangqi',lines:[
+  L('','她退烧之后第三天，叫住我。'),
+  L('江栖','这个给你。'),
+  L('','一本很旧的记事本，封面用胶带粘过两次。'),
+  L('@me','什么。'),
+  L('江栖','关店的步骤、密码、哪个冰柜会结霜。'),
+  L('江栖','写下来，就不用记在脑子里。'),
+  L('@me','你为什么写下来。'),
+  L('江栖','因为我要走了。'),
+  L('','她说得很轻，像在说今天有雨。'),
+  L('江栖','我每次走之前都留一本。'),
+  L('江栖','上一个城市的店长，到现在还在用。'),
+  L('@me','那我呢。'),
+  L('','她愣了一下。'),
+  L('江栖','……你问的不是本子。'),
+  L('@me','嗯。'),
+  L('','她把本子按在我手里，转身去补货。'),
+  L('江栖','陈屿。'),
+  L('江栖','我这个人，只会留东西，不会留人。')
+],choices:[
+  {t:'「那你教我。」',aff:{jiang:2},next:'y4d'},
+  {t:'「本子我收下了。」',aff:{jiang:1},next:'y4d'}
+]};
+
+N.y4d={bg:'store',sp:'jiangqi',modeOnly:'close',next:'y5',lines:[
+  L('','她下班以后从后门出来，巷子里只有一盏灯。'),
+  L('','她把我的围巾解下来，绕在自己脖子上，绕了两圈。'),
+  L('江栖','借一晚。'),
+  L('@me','明天还我？'),
+  L('江栖','看情况。'),
+  L('','她笑得很轻，呼出的白气散在灯下。'),
+  L('','巷子很窄，两个人站着就没什么空隙了。'),
+  L('江栖','陈屿。'),
+  L('江栖','我下个月就走。'),
+  L('@me','我知道。'),
+  L('江栖','那你现在，别问我要不要留下。'),
+  L('@me','我没问。'),
+  L('江栖','……嗯。'),
+  L('','她往前走一步，靠在我肩上，额头贴着我的颈侧，很久。'),
+  L('','然后她抬起脸，手扶在我手臂上，很轻地碰了一下我的嘴角，像在试温度。'),
+  L('','第二次就不是试探了。'),
+  L('江栖','这条围巾，我不还了。')
+]};
+
+N.y5={bg:'store',sp:null,lines:[
+  L('','接下来的三天，她没来学校。'),
+  L('','班主任说，她家里有事。'),
+  L('','第四天晚上，我又去了便利店。'),
+  L('','换了个店员。'),
+  L('@me','原来那个女生呢？'),
+  L('店员','小江啊？辞职了。昨天就结完账走了。'),
+  L('','我站在门口，雨落在玻璃上。'),
+  L('','她的位置空着。收银台上连一根头发都没有留下。')
+],next:'y6'};
+
+N.y6={bg:'roof',sp:'jiangqi',lines:[
+  L('','第五天，我在天台找到了她。'),
+  L('','她坐在围栏边，脚边放着一个包。'),
+  L('江栖','你怎么找到的。'),
+  L('@me','往窗外看的，不止我一个。'),
+  L('','她笑了一下，很短。'),
+  L('江栖','我要提前走了。'),
+  L('江栖','我爸调去深圳。这个学期，到不了头了。'),
+  L('江栖','我本来想，谁都别告诉。'),
+  L('江栖','反正三个城市都这么过来的。'),
+  L('','她把包拎起来，又放下。'),
+  L('江栖','但是……我在这儿多站了五分钟。'),
+  L('江栖','就为了等你上来。')
+],choices:[
+  {t:'「那这次换我送你。」',aff:{jiang:3},next:function(){return state.aff.jiang>=14?'yt':'yg';}},
+  {t:'「一路顺风。」',aff:{jiang:0},next:'yn'}
+]};
+
+N.yg={bg:'roof',sp:'jiangqi',lines:[
+  L('江栖','……不用送。'),
+  L('@me','我想送。'),
+  L('','她看着我，眼睛在夜色里很亮。'),
+  L('江栖','陈屿，我这个人，走的时候不留东西的。'),
+  L('江栖','你也别留。'),
+  L('','她走下楼梯，脚步声一级一级地远了。'),
+  L('','我在天台上站到很晚。'),
+  L('','第二天，最后一排靠窗的位置空了。'),
+  L('','桌上什么也没有——干净得像从来没有人坐过。')
+],end:{code:'jiang_good',label:'ENDING E',title:'一个包就够',
+  desc:'她把「不留东西」这件事做得很好，好到你差点以为，她从来没有来过。',
+  epi:'冬天，便利店的热柜换成了关东煮，收银台后面站了个新人。有很长一段时间，那格货架一直空着，没人去补，店长说是有客人交代过。'}};
+
+N.yn={bg:'roof',sp:'jiangqi',lines:[
+  L('江栖','……嗯。一路顺风。'),
+  L('','她背起包，从我身边走过去。'),
+  L('','走到门口的时候，她停了一下。'),
+  L('江栖','陈屿。'),
+  L('江栖','你是我在这儿，唯一记住名字的人。'),
+  L('','然后她走了。'),
+  L('','后来我偶尔会想，如果那天我说的是别的话。'),
+  L('','想完就下雨了。')
+],end:{code:'jiang_normal',label:'ENDING F',title:'记住名字的人',
+  desc:'她带走了一个名字，留下了一间空教室。有些告别，说得太快，就变成了没说过。',
+  epi:'后来再有人提起那个总是背着旧包、只买一罐咖啡的女生，能说出来的只有名字。名字之后是空白，像她真的什么都没留在这座城市里。'}};
+
+N.yt={bg:'roof',sp:'jiangqi',lines:[
+  L('江栖','……你知道送人是什么意思吗。'),
+  L('@me','不知道。但我想试试。'),
+  L('','她把包放下，很久没说话。'),
+  L('江栖','我从来不让别人送。'),
+  L('江栖','因为送到一半，就走不掉了。'),
+  L('@me','那就走不掉。'),
+  L('','她抬起头，眼睛红了，但没有哭。'),
+  L('江栖','陈屿，你会后悔的。'),
+  L('@me','那也等后悔了再说。'),
+  L('','她往前一步，额头轻轻靠在我肩上。很轻，像怕压坏什么。',{m:'close'}),
+  L('','她伸出手，把我的手握住，握得很紧。',{m:'normal'}),
+  L('江栖','三个月后我还会回来一次。'),
+  L('江栖','这次，你送我。'),
+  L('','雨季结束的那天，最后一排靠窗的桌上，多了一罐没喝完的咖啡。'),
+  L('江栖','——留着。别扔。')
+],end:{code:'jiang_true',label:'TRUE END',title:'留下的东西',
+  desc:'她这辈子第一次在离开之前，往一个地方留下了东西。那罐咖啡在桌上放了很久，盖子一直没拧紧。',after:'ya0'}};
+
+/* ---------- 江栖 · 后日谈 ---------- */
+N.ya0={chapter:'十二月 · 回来的那次',next:'ya1'};
+N.ya1={bg:'store',sp:'jiangqi',lines:[
+  L('','十二月，上海的冬天是湿的，冷得往骨头里钻。'),
+  L('','便利店换了新的灯管，亮得有点刺眼。'),
+  L('','那天晚上十一点，风铃响了。'),
+  L('江栖','……好久不见。'),
+  L('','她瘦了一点，头发剪得更短，肩上落着雨。'),
+  L('@me','你真的回来了。'),
+  L('江栖','说过的话，我一般会做到。'),
+  L('','她把手插在口袋里，站在门口没有进来。'),
+  L('江栖','陪我走一段？')
+],next:'ya2'};
+
+N.ya2={bg:'rain',sp:'jiangqi',lines:[
+  L('','我们沿着那条路又走了一遍。'),
+  L('','拐角、路灯、第三根电线杆、她以前蹲着系鞋带的地方。'),
+  L('江栖','哈尔滨这时候在下雪。'),
+  L('江栖','雪不用打伞。落在身上也不化，抖一抖就掉了。'),
+  L('@me','那你还回来。'),
+  L('','她走了很久才回答。'),
+  L('江栖','因为我有一件东西没拿走。')
+],next:'ya3'};
+
+N.ya3={bg:'store',sp:'jiangqi',lines:[
+  L('','回到店门口，她把手从口袋里拿出来。'),
+  L('','掌心里是一个折得方方正正的塑料袋，里面是那罐咖啡的盖子。'),
+  L('江栖','我当时没拧紧。'),
+  L('@me','……'),
+  L('江栖','所以我来拧紧。'),
+  L('','她走进店里，在货架前站了一会儿，回头看我。'),
+  L('江栖','陈屿。'),
+  L('江栖','这次我待到过年。'),
+  L('','她伸手，把我的手从口袋里拉出来，扣在自己手心里。',{m:'normal'}),
+  L('','她把额头贴在我肩上，很轻，像在确认什么还在。',{m:'close'}),
+  L('江栖','明年三月，跟我去一次哈尔滨吧。'),
+  L('江栖','那边的冬天，不用打伞。')
+],end:{code:'jiang_after',label:'AFTER',title:'回来的那次',
+  desc:'她说「这次我待到过年」。对一个从不留下东西的人来说，这已经是很长的一句话。',
+  epi:'那年冬天她真的待到过年。年初三，她坐上了回哈尔滨的车，这次是有人送到站台的。第二年三月，他在哈尔滨第一次看见雪落在自己袖子上，不化，抖一抖就掉了。她说：「你看，不用打伞。」他说：「那我以后都来。」'}};
+
+/* ---------- 沈砚线 ---------- */
+N.w0={chapter:'沈砚 · 倒计时',next:'w1'};
+
+N.w1={bg:'classroom',sp:'shenyan',lines:[
+  L('','六月十八号，距离期末还有十四天。'),
+  L('','下午第二节课后，有人在门口叫我的名字。'),
+  L('沈砚','陈屿。'),
+  L('','她站在门口，怀里抱着一本文件夹，白色袖章上写着「学生会」。'),
+  L('沈砚','学习部。占用你两分钟。'),
+  L('@me','……我？'),
+  L('沈砚','校刊做一期「倒计时」专题，要采访非毕业班。'),
+  L('沈砚','名单上你的名字被划掉过两次，我加回来了。'),
+  L('@me','为什么。'),
+  L('沈砚','因为放学以后，你总一个人站在操场边。'),
+  L('沈砚','会一直看的人，通常比较会写。'),
+  L('','她把一张排期表递给我，时间精确到分钟。'),
+  L('沈砚','星期三，十六点十分，图书馆三楼。别迟到。'),
+  L('','我低头看表。还有两天三小时零四分钟。')
+],choices:[
+  {t:'「为什么是我。」',aff:{shen:2},next:'w2'},
+  {t:'「四点十分，我记住了。」',aff:{shen:1},next:'w2'}
+]};
+
+N.w2={bg:'library',sp:'shenyan',lines:[
+  L('','星期三，十六点十分。她已经坐在三楼靠窗的位置。'),
+  L('','桌上摊着三份表格，横平竖直，像图纸。'),
+  L('沈砚','坐。'),
+  L('','她的提问像一份标准问卷：姓名、班级、最喜欢的一门课、最想留在学校的东西。'),
+  L('沈砚','第四题。最想留下的东西。'),
+  L('@me','……'),
+  L('沈砚','想不出来可以写「暂无」。'),
+  L('@me','那你呢。'),
+  L('','她的笔停了半秒。'),
+  L('沈砚','这个问题不在流程里。'),
+  L('@me','所以我问。'),
+  L('沈砚','……我先记下来，之后答。'),
+  L('','后来那张表上，「最想留下的东西」那一栏，她自己的那一行一直是空的。')
+],choices:[
+  {t:'「那我等你答。」',aff:{shen:2},next:'w3'},
+  {t:'「你的表格做得真好。」',aff:{shen:1},next:'w3'}
+]};
+
+N.w3={bg:'rain',sp:'shenyan',lines:[
+  L('','第二次见面，她带了伞。'),
+  L('沈砚','十七点二十雨会停。'),
+  L('@me','你怎么知道。'),
+  L('沈砚','气象台。误差十五分钟以内。'),
+  L('','十七点二十，雨反而大了。'),
+  L('','十七点四十，我们站在教学楼门厅，看着操场变成一片白。'),
+  L('沈砚','……二十一分钟的误差。'),
+  L('@me','第一次见你算错。'),
+  L('沈砚','不是第一次。'),
+  L('沈砚','只是第一次被别人看见。'),
+  L('','她把伞递给我，说自己等雨停。'),
+  L('@me','你的伞。'),
+  L('沈砚','我不淋雨。我只是不打伞。'),
+  L('','她真的就那么站着看雨，刘海被溅起的水珠打湿了一点。')
+],choices:[
+  {t:'撑开伞，走到她旁边',aff:{shen:2},next:'w4'},
+  {t:'陪她一起站着淋',aff:{shen:1},next:'w4'}
+]};
+
+N.w4={bg:'store',sp:'shenyan',lines:[
+  L('','那天晚上十点，我在便利店看见她。'),
+  L('','她穿着校服，站在咖啡机前面研究按钮。'),
+  L('沈砚','……这个怎么用。'),
+  L('@me','你没喝过？'),
+  L('沈砚','咖啡因影响睡眠。我每天六点二十起床。'),
+  L('@me','那今天为什么。'),
+  L('沈砚','稿子明早要交。'),
+  L('','她按了最苦的那一档，喝一口，眉头皱起来。'),
+  L('沈砚','……很难喝。'),
+  L('@me','那你还喝。'),
+  L('沈砚','提神不需要好喝。'),
+  L('','我把她那杯换成了加奶的。她看了很久，才喝第二口。'),
+  L('沈砚','……这个可以。'),
+  L('','收银台后面，江栖扫完码，把找零推过来，抬眼看了她一下。'),
+  L('江栖','……同伴？'),
+  L('@me','同学。'),
+  L('江栖','哦。'),
+  L('','她什么也没多问，只是把两张小票叠得很整齐。')
+],next:'w5'};
+
+N.w5={bg:'roof',sp:'shenyan',lines:[
+  L('','星期六，她约我在天台。'),
+  L('','她带着打印好的校刊小样，一页一页翻给我看。'),
+  L('沈砚','十九篇采访。我删了七篇。'),
+  L('@me','为什么删。'),
+  L('沈砚','写得太漂亮，反而假。'),
+  L('','翻到最后一页，是「倒计时」版面：距离高考 358 天。'),
+  L('@me','这个数字，是给高三看的吧。'),
+  L('沈砚','是给我自己看的。'),
+  L('沈砚','我从初一开始，把日子做成表格。'),
+  L('沈砚','几点起、几分钟吃饭、错几道题要重做几遍。'),
+  L('@me','不累吗。'),
+  L('沈砚','累是变量，可以不计。'),
+  L('','她停了一下。'),
+  L('沈砚','我爸是外科医生。他说，手术台上没有「差不多」。'),
+  L('沈砚','我妈也是。所以我从小就知道——要么做对，要么不做。')
+],choices:[
+  {t:'「那你做过没有把握的事吗。」',aff:{shen:3},next:'w6'},
+  {t:'「你今天不是喝了咖啡。」',aff:{shen:1},next:'w6'}
+]};
+
+N.w6={bg:'river',sp:'shenyan',lines:[
+  L('','六月二十五号，稿子定稿。她约我去江边，说把排期表还给我。'),
+  L('','表上最后一格是空的，写着「待定」。'),
+  L('沈砚','这一格我留了很久。'),
+  L('@me','留什么。'),
+  L('沈砚','……我不知道。'),
+  L('','她说这四个字的时候声音很轻，像放下了什么很重的东西。'),
+  L('沈砚','我从来没说过这句话。'),
+  L('沈砚','说「我不知道」是要付代价的——在别人眼里，你就不可靠了。'),
+  L('@me','在我眼里不会。'),
+  L('','她抬头看我，镜片上蒙了一层薄薄的水汽。'),
+  L('沈砚','陈屿。'),
+  L('沈砚','我数三秒。'),
+  L('@me','数三秒干什么。'),
+  L('沈砚','决定要不要做一件没有把握的事。'),
+  L('','她数完三秒，什么也没做，只是把表折了一折，塞进我口袋。',{m:'normal'}),
+  L('','她数完三秒，踮起来，很轻地碰了一下我的嘴唇——像在确认一个数据，然后就再也不确认了。',{m:'close'}),
+  L('','她退开半步，把眼镜摘下来，又靠回我肩上，额头抵着，数第二个三秒。',{m:'close'}),
+  L('','江面上的灯一盏一盏亮起来。她一直没有说话。')
+],next:'w6b'};
+
+N.w6b={bg:'library',sp:'shenyan',lines:[
+  L('','定稿前两天，她把没写完的一页给我看。'),
+  L('沈砚','这一篇我写不下去。'),
+  L('','是「最想留下的东西」那一栏的编辑后记。'),
+  L('沈砚','我写了七遍。'),
+  L('沈砚','第一遍太抒情，第二遍太像总结，第三遍像检讨。'),
+  L('@me','第七遍呢。'),
+  L('沈砚','第七遍我只写了两个字，然后删了。'),
+  L('@me','哪两个字。'),
+  L('','她把纸翻过来。背面用铅笔写着很轻的两个字。'),
+  L('','「陈屿」。'),
+  L('','她很快把纸合上。'),
+  L('沈砚','不算。'),
+  L('沈砚','那是草稿。')
+],choices:[
+  {t:'「草稿也算写过。」',aff:{shen:2},next:'w6c'},
+  {t:'「那正式版写什么。」',aff:{shen:1},next:'w6c'}
+]};
+
+N.w6c={bg:'library',sp:'shenyan',modeOnly:'close',next:'w7',lines:[
+  L('','图书馆闭馆的音乐响了第二遍。'),
+  L('','她把眼镜摘下来，放在桌上，推到我面前。'),
+  L('沈砚','你拿着。'),
+  L('@me','为什么。'),
+  L('沈砚','我看不见的时候，才敢做一些没把握的事。'),
+  L('','没有眼镜的时候，她的眼睛看起来比平时软。'),
+  L('沈砚','我数三秒。'),
+  L('@me','你每次都数三秒。'),
+  L('沈砚','这次只数一秒。'),
+  L('','她伸手，先碰到我的下巴确认位置，然后才靠过来。'),
+  L('','她的生涩像在核对一个坐标，一次又一次调整角度。'),
+  L('','最后她自己笑出来，额头抵着我的额头。'),
+  L('沈砚','……误差很大。'),
+  L('@me','要重来吗。'),
+  L('沈砚','要。'),
+  L('','这一次她没有数。')
+]};
+
+N.w7={bg:'classroom',sp:'shenyan',lines:[
+  L('','期末考试结束那天，她来找我。'),
+  L('','校刊印出来了。最后一张就是那个倒计时版面。'),
+  L('沈砚','最后一格，我填上了。'),
+  L('','上面写着：6 月 30 日 · 决定。'),
+  L('沈砚','我填了「决定」，但没写决定什么。'),
+  L('沈砚','因为我在等一个人问。')
+],choices:[
+  {t:'「决定什么？」',aff:{shen:3},next:function(){return state.aff.shen>=13?'wt':'wg';}},
+  {t:'「你已经决定了，对吧。」',aff:{shen:0},next:'wn'}
+]};
+
+N.wg={bg:'classroom',sp:'shenyan',lines:[
+  L('沈砚','……嗯。已经决定了。'),
+  L('沈砚','决定不问你。'),
+  L('@me','为什么。'),
+  L('沈砚','因为问了，就要给答案。'),
+  L('沈砚','而我还没算完。'),
+  L('','她把校刊留给我，转身走了。走廊尽头的窗开着，风把纸页吹得哗哗响。'),
+  L('','我翻到最后一页。那一格还是「决定」两个字，没有宾语。'),
+  L('','那年夏天，她考了全校第一。这是所有人都预料到的部分。')
+],end:{code:'shen_good',label:'ENDING H',title:'最优解',
+  desc:'她把每一个变量都控制住了，包括自己。所以那个空格，最后也没被填上。',
+  epi:'九月，她去了北方的医学院，日程表排得比高三还满。校刊《倒计时》被塞进图书馆的过刊架，第十一页有一个空格，没有人填。偶尔有人在走廊上提到「那个年级第一的学姐」，语气都很一致：厉害、冷静、不可靠近。没有人知道她喝过一次咖啡，说错过一次天气预报，还在江边数过两个三秒。'}};
+
+N.wn={bg:'classroom',sp:'shenyan',lines:[
+  L('沈砚','……我还是不填了。'),
+  L('@me','为什么。'),
+  L('沈砚','留着空，就不算错。'),
+  L('','她把表收回文件夹，动作和第一次见面时一模一样。'),
+  L('沈砚','谢谢。这十九篇里，你那篇我一个字没删。'),
+  L('沈砚','因为写得不像作文。像一个人坐在那儿。'),
+  L('','然后她走了。'),
+  L('','后来我把那本校刊翻了很多遍，都找不到那一格的答案。'),
+  L('','只有一次，我在图书馆的旧借书卡上，看见她的名字旁边，是我自己的。')
+],end:{code:'shen_normal',label:'ENDING I',title:'误差范围',
+  desc:'她允许自己算错二十一分钟的天气预报，却不允许自己填一个空格。',
+  epi:'高三那年她还是每天六点二十起床，把日子切成一格一格。毕业前，她把自己那本校刊送给了图书馆，扉页写着一行小字：「留空处，误差范围内。」此后每年梅雨，图书馆三楼靠窗的位置偶尔会换人坐着。她的名字就留在借书卡的第三行，字迹很正，压得很深。'}};
+
+N.wt={bg:'classroom',sp:'shenyan',lines:[
+  L('沈砚','……我决定，学医。'),
+  L('@me','那不是早就定了。'),
+  L('沈砚','不是这个。'),
+  L('','她把校刊合上，放在桌上，像在放下一件很重的东西。'),
+  L('沈砚','我决定——第一次，做一件没有把握的事。'),
+  L('@me','什么事。'),
+  L('沈砚','你。'),
+  L('','这三个字她没说之前先数了三秒。说完以后，就没有再数。'),
+  L('沈砚','我不想再算误差了。'),
+  L('','她走过来，站得很近，抬手把我的领口理平。',{m:'normal'}),
+  L('','她踮起来。这次没有犹豫，也没有数秒。',{m:'close'}),
+  L('','她轻轻咬了一下我的下唇，退开后自己先笑了。',{m:'close'}),
+  L('沈砚','……书上没写这一步。'),
+  L('','窗外雨正好停了。她看了一眼手表，然后把手表摘下来，放进抽屉。')
+],end:{code:'shen_true',label:'TRUE END',title:'算不准的那件事',
+  desc:'她这辈子第一次，把一件没有把握的事写进了日程，并且没有设置复核时间。',after:'wa0'}};
+
+/* ---------- 沈砚 · 后日谈 ---------- */
+N.wa0={chapter:'九月 · 第九版表格',next:'wa1'};
+N.wa1={bg:'library',sp:'shenyan',lines:[
+  L('','九月，她毕业了，去了医学院。'),
+  L('','图书馆三楼靠窗的位置，现在是我一个人坐。'),
+  L('','每周日下午两点，她会回来一次，带一杯加奶的咖啡。'),
+  L('沈砚','这一版是第九版。'),
+  L('','表格上多了很多行：专业课、解剖、值班。'),
+  L('','最下面一行是铅笔写的，没有划格子。'),
+  L('沈砚','这一行是空着的。'),
+  L('@me','留什么。'),
+  L('沈砚','留给你填。')
+],next:'wa2'};
+
+N.wa2={bg:'roof',sp:'shenyan',lines:[
+  L('','傍晚她拉我上天台，说要核对一件事。'),
+  L('沈砚','高三那年，我一共做过四次没有把握的事。'),
+  L('沈砚','第一次，喝咖啡。'),
+  L('沈砚','第二次，把稿子交给印刷厂。'),
+  L('沈砚','第三次，说「我不知道」。'),
+  L('@me','第四次呢。'),
+  L('','她把手伸进外套口袋，摸出一样东西——我高二落下的借书卡。'),
+  L('沈砚','第四次，是把你写进表格。'),
+  L('','她把卡片翻过来，背面贴着一张便签，上面只有两个日期。'),
+  L('沈砚','第一次见你，六月十八号。'),
+  L('沈砚','决定的那天，六月三十号。'),
+  L('沈砚','中间十二天。我第一次觉得时间不够用。')
+],next:'wa3'};
+
+N.wa3={bg:'roof',sp:'shenyan',lines:[
+  L('','风把便签吹起一角，她按住它，靠了过来。',{m:'normal'}),
+  L('','她先摘下眼镜，才吻上来——动作稳得像排练过很多遍。',{m:'close'}),
+  L('沈砚','从现在开始，我算的东西里多一个变量。'),
+  L('@me','什么变量。'),
+  L('沈砚','你什么时候有空。'),
+  L('','她说完自己先笑了，笑得一点都不像学习部长。'),
+  L('','那天晚上又下雨了。她没有看天气预报。')
+],end:{code:'shen_after',label:'AFTER',title:'第九版表格',
+  desc:'她的表格从第一版改到第九版，唯一没有改过的，是那一行留白。',
+  epi:'后来她真的成了外科医生，值班表比高三的排期还密。每年六月她都把日历翻出来，用铅笔画一颗小雨点——那是梅雨开始的日子。有人问她为什么记这个，她说：「那是我第一次算错。」'}};
+
+/* ---------- 一个人的雨季 ---------- */
+N.z0={chapter:'一个人的雨季',next:'z1'};
+
+N.z1={bg:'classroom',lines:[
+  L('','我把手机扣在桌上，没有回任何一条。'),
+  L('','期末考就在这两天。梅雨也快下完了。'),
+  L('','我开始六点半起床，背单词、刷题、把错题抄到本子上。'),
+  L('','放学就回家，绕开操场，绕开图书馆三楼，绕开那家便利店。'),
+  L('','雨一直下，我把伞收得很整齐。')
+],next:'z2'};
+
+N.z2={bg:'rain',lines:[
+  L('','考试结束那天，雨已经停了。'),
+  L('','我在校门口站了一会儿。'),
+  L('','看见苏晚抱着一卷画往公交站走，画筒比她的肩膀还宽。'),
+  L('','看见夏栀和队友一起出校门，笑着，没看见我。'),
+  L('','看见江栖背着那个包，从另一个方向走掉了。'),
+  L('','看见沈砚站在宣传栏前，把一张通知贴得笔直，贴完退后两步看了看，又抬手撕下来重贴。'),
+  L('','四条路。我一条也没走。')
+],next:'z3'};
+
+N.z3={bg:'roof',lines:[
+  L('','我上了天台。'),
+  L('','雨后的上海很好看，云压得很低，光从缝里漏下来。'),
+  L('@me','……'),
+  L('','我什么也没说。'),
+  L('','那个夏天我没有喜欢谁。或者说，我谁也不敢喜欢。'),
+  L('','奇怪的是，我并不后悔。'),
+  L('','有些年份，就是用来下雨的。')
+],end:{code:'alone',label:'ENDING G',title:'一个人的雨季',
+  desc:'你没有走进任何人的雨季，也因此，谁也没有淋湿你。',
+  epi:'高三开学，你换了座位，坐到第三排靠窗。窗外的操场、图书馆的屋檐、校门口那家便利店，都还在原地。你把那本错题本翻烂了，成绩上去了，讲话变少了。有时候下雨，你会抬头看一眼窗外，然后低头继续写。那个夏天你没留下什么，也没有失去什么——这是十七岁最省力的活法。'}};
+
+/* ---------- 隐藏章节 · 第二十四天 ---------- */
+N.h1={bg:'rain',lines:[
+  L('','七月一日，气象台宣布梅雨结束。'),
+  L('','二十三天。比往年长了四天。'),
+  L('','我算过——从我第一次在图书馆看见那扇窗开始，一共二十二天。'),
+  L('','那天早上，天蓝得很干净，干净得有点陌生。'),
+  L('','暑假第一天，学校里一个人也没有。')
+],next:'h2'};
+
+N.h2={bg:'library',lines:[
+  L('','我去了图书馆三楼。'),
+  L('','靠窗的位置空着。桌面有一道很浅的铅笔印，像谁把画纸按在那儿按得太久。'),
+  L('','她说过：「等明年这个时候，再画。」'),
+  L('','我把手放在那道印子上，什么也没想。')
+],next:'h3'};
+
+N.h3={bg:'field',lines:[
+  L('','操场。塑胶被晒得发烫，跑道上一个人也没有。'),
+  L('','第八圈的弯道，白线磨掉了一小块。'),
+  L('','她问过我：「终点那边有人吗。」'),
+  L('','我现在才明白，那不是一句问句。')
+],next:'h4'};
+
+N.h4={bg:'store',lines:[
+  L('','校门口那家便利店，灯管全换成新的了。'),
+  L('','收银台后面是个不认识的店员。'),
+  L('','「谢谢光临。」'),
+  L('','我忽然想起那罐咖啡。盖子应该到现在也没拧紧。')
+],next:'h5'};
+
+N.h5={bg:'classroom',lines:[
+  L('','教室。倒计时牌停在「距期末 0 天」。'),
+  L('','后墙还贴着校刊的最后一张招贴。'),
+  L('','「要么做对，要么不做。」'),
+  L('','我盯着那句话看了很久，然后意识到——我一直在选第二种。')
+],next:'h6'};
+
+N.h6={bg:'roof',lines:[
+  L('','最后我上了天台。'),
+  L('','城市在脚下摊开，没有雾，也没有雨，能看见很远的地方。'),
+  L('','我在那儿站了很久，终于想清楚一件很简单的事。'),
+  L('','我不是不会选。'),
+  L('','我是怕——怕先开口的那个人，最后一个人。'),
+  L('','我妈一周有四个晚上不在家。我很早就学会了不去等门响。'),
+  L('','所以我一直在等雨替我决定。')
+],choices:[
+  {t:'先开口。哪怕只有一句。',next:'ht'},
+  {t:'再等等。等下一场梅雨。',next:'hn'}
+]};
+
+N.ht={bg:'roof',lines:[
+  L('','我掏出手机。'),
+  L('','草稿箱里有很多没发出去的话，最早的一条是六月十九号。'),
+  L('','我把它们全删了，重新打了一句。'),
+  L('','只有六个字。'),
+  L('','发出去以后，我把手机放在膝盖上，抬头看天。'),
+  L('','天很蓝，没有要下雨的意思。'),
+  L('','十分钟后，手机震了一下。'),
+  L('','我没有立刻看。'),
+  L('','我先笑了一下——因为这一次，是我先说的。')
+],end:{code:'hidden_true',label:'TRUE END',title:'二十四天',
+  desc:'梅雨二十三天，第四天他看见一扇窗，第二十四天他第一次先开口。剩下的部分，不再由天气决定。',
+  epi:'后来有人问那个夏天发生了什么，他说不太清楚。他只记得那年梅雨特别长，教室的灯坏了两排，便利店门口那根灯管一直在闪。还有一件事他记得很清楚：七月一日那天，他第一次没有等雨停。'}};
+
+N.hn={bg:'roof',lines:[
+  L('','我把手机放回口袋。'),
+  L('','风从江那边过来，带一点水汽，但今天不会再下雨了。'),
+  L('','我想，还有明年。'),
+  L('','明年梅雨来的时候，也许我会走进其中一条路。'),
+  L('','也许不会。'),
+  L('','天台上很安静。我站到天黑才下楼。'),
+  L('','那六个字，最后还是留在了草稿箱里。')
+],end:{code:'hidden_normal',label:'ENDING J',title:'等下一场梅雨',
+  desc:'你等的那场雨已经下完了。有些话留在草稿箱里，会跟着你很久。',
+  epi:'后来他还是那个很会看天气的人。每年六月他都会在日历上画一个记号，然后什么也不做。草稿箱被系统清理过一次，他重新打了一遍那句话，又放了回去。那年夏天他没有走进任何一条路，也没有被任何一场雨淋湿。'}};
+
+/* ===================== 引擎 ===================== */
+var ENDINGS={
+  su_good:{label:'ENDING A',title:'雨季之后',desc:'苏晚 · 好结局'},
+  su_normal:{label:'ENDING B',title:'未寄出的信',desc:'苏晚 · 普通结局'},
+  su_true:{label:'TRUE END',title:'雨的形状',desc:'苏晚 · 真结局'},
+  su_after:{label:'AFTER',title:'画室的夏天',desc:'苏晚 · 后日谈'},
+  xia_good:{label:'ENDING C',title:'终点以后',desc:'夏栀 · 好结局'},
+  xia_normal:{label:'ENDING D',title:'永远的第八圈',desc:'夏栀 · 普通结局'},
+  xia_true:{label:'TRUE END',title:'起跑线',desc:'夏栀 · 真结局'},
+  xia_after:{label:'AFTER',title:'四十分钟',desc:'夏栀 · 后日谈'},
+  jiang_good:{label:'ENDING E',title:'一个包就够',desc:'江栖 · 好结局'},
+  jiang_normal:{label:'ENDING F',title:'记住名字的人',desc:'江栖 · 离别结局'},
+  jiang_true:{label:'TRUE END',title:'留下的东西',desc:'江栖 · 真结局'},
+  jiang_after:{label:'AFTER',title:'回来的那次',desc:'江栖 · 后日谈'},
+  shen_good:{label:'ENDING H',title:'最优解',desc:'沈砚 · 好结局'},
+  shen_normal:{label:'ENDING I',title:'误差范围',desc:'沈砚 · 普通结局'},
+  shen_true:{label:'TRUE END',title:'算不准的那件事',desc:'沈砚 · 真结局'},
+  shen_after:{label:'AFTER',title:'第九版表格',desc:'沈砚 · 后日谈'},
+  alone:{label:'ENDING G',title:'一个人的雨季',desc:'无人线 · 独行结局'},
+  hidden_true:{label:'TRUE END',title:'二十四天',desc:'隐藏章节 · 真结局'},
+  hidden_normal:{label:'ENDING J',title:'等下一场梅雨',desc:'隐藏章节 · 结局'}
+};
+var SAVE='meiyu_save_v2', UNLOCK='meiyu_endings_v2', CFG='meiyu_cfg_v1';
+
+var state={mode:'normal',node:null,i:0,lines:[],aff:{su:0,xia:0,jiang:0,shen:0},name:'陈屿',fore:'A',hist:[],running:false};
+var cfg={speed:26,auto:false,sprite:true};
+var typing=false,typer=null,curText='',autoTimer=null,lastChoice=0,curSprite=null,skipTimer=null;
+
+var stage=document.getElementById('stage');
+var bgA=document.getElementById('bgA'),bgB=document.getElementById('bgB');
+var spriteEl=document.getElementById('sprite'),spImg=document.getElementById('spImg');
+var dlg=document.getElementById('dialog'),namebox=document.getElementById('namebox'),nameEl=document.getElementById('name');
+var txtEl=document.getElementById('text'),nextEl=document.getElementById('next');
+var choicesEl=document.getElementById('choices'),chapterEl=document.getElementById('chapter');
+var modal=document.getElementById('modal'),mTitle=document.getElementById('mTitle'),
+    mBody=document.getElementById('mBody'),mActs=document.getElementById('mActs');
+var modeTag=document.getElementById('modeTag'),toastEl=document.getElementById('toast');
+
+function scale(){
+  var vw=window.innerWidth,vh=window.innerHeight;
+  var portrait=vh>vw*1.15;
+  stage.classList.toggle('portrait',portrait);
+  stage.style.setProperty('--s',(stage.clientWidth/100*(portrait?2.4:1))+'px');
+}
+window.addEventListener('resize',scale);
+
+try{
+  var sc=JSON.parse(localStorage.getItem(CFG)||'null');
+  if(sc){ cfg.speed=sc.speed||26; cfg.auto=(sc.auto!==false); cfg.sprite=(sc.sprite!==false); }
+}catch(e){}
+function saveCfg(){ try{ localStorage.setItem(CFG,JSON.stringify(cfg)); }catch(e){} }
+try{
+  document.querySelector('#menu button[data-act="auto"]').classList.toggle('active',!!cfg.auto);
+}catch(e){}
+
+/* ---------- 背景 / 立绘 ---------- */
+function setBg(key){
+  var url=BG[key]; if(!url) return;
+  var curA=state.fore==='A';
+  var cur=curA?bgA:bgB, nxt=curA?bgB:bgA;
+  if(cur.dataset.key===key){ return; }
+  nxt.style.backgroundImage='url("'+url+'")';
+  nxt.dataset.key=key;nxt.classList.add('on');cur.classList.remove('on');
+  state.fore=curA?'B':'A';
+}
+function setSprite(id){
+  if(!cfg.sprite){ spriteEl.classList.remove('on');curSprite=id||null;return; }
+  if(!id){ spriteEl.classList.remove('on');curSprite=null;return; }
+  if(curSprite===id){ spriteEl.classList.add('on');return; }
+  spImg.src=SPR[id]||'';curSprite=id;spriteEl.classList.add('on');
+}
+
+/* ---------- 打字机 ---------- */
+function typeText(t){
+  clearInterval(typer);
+  typing=true;curText=t;txtEl.textContent='';nextEl.classList.remove('on');
+  var i=0;
+  typer=setInterval(function(){
+    i++;txtEl.textContent=t.slice(0,i);
+    if(i>=t.length){clearInterval(typer);typing=false;lineDone();}
+  },cfg.speed);
+}
+function finishTyping(){
+  if(!typing) return;
+  clearInterval(typer);txtEl.textContent=curText;typing=false;lineDone();
+}
+function lineDone(){
+  nextEl.classList.add('on');
+  if(!cfg.auto) return;
+  autoTimer=setTimeout(advance,1500);
+}
+
+/* ---------- 节点 ---------- */
+function linesOf(node){
+  if(!node.lines) return [];
+  return node.lines.filter(function(l){ return l.t && (!l.m||l.m===state.mode); });
+}
+function showNode(id,startIdx){
+  var node=N[id]; if(!node) return;
+  if(!state.running) return;
+  if(node.modeOnly && node.modeOnly!==state.mode){ showNode(node.next,startIdx); return; }
+  state.node=id;
+  if(node.chapter){ state.lines=[];state.i=0; showChapter(node.chapter,function(){ showNode(node.next,startIdx); }); return; }
+  if(node.bg) setBg(node.bg);
+  if(node.sp!==undefined) setSprite(node.sp);
+  state.lines=linesOf(node);
+  state.i=startIdx||0;
+  dlg.classList.add('on');namebox.classList.remove('on');txtEl.textContent='';
+  if(!state.lines.length){ afterNode(node); return; }
+  renderLine();
+}
+function renderLine(){
+  var l=state.lines[state.i];
+  if(!l){ afterNode(N[state.node]); return; }
+  if(l.bg) setBg(l.bg);
+  if(l.sp!==undefined) setSprite(l.sp);
+  var nm=(l.n==='@me')?state.name:l.n;
+  if(nm){ nameEl.textContent=nm;namebox.classList.add('on'); }
+  else { namebox.classList.remove('on'); }
+  state.hist.push({n:nm,t:l.t});
+  if(state.hist.length>240) state.hist.shift();
+  typeText(l.t);
+}
+function advance(){
+  clearTimeout(autoTimer);
+  if(!state.running) return;
+  if(chapterEl.classList.contains('on')) return;
+  if(modal.classList.contains('on')) return;
+  if(choicesEl.classList.contains('on')) return;
+  if(!state.lines||!state.lines.length) return;
+  if(typing){ finishTyping(); return; }
+  var node=N[state.node];
+  state.i++;
+  if(state.i>=state.lines.length){ afterNode(node); return; }
+  renderLine();
+}
+function afterNode(node){
+  if(!node) return;
+  if(node.choices){ renderChoices(node.choices); return; }
+  if(node.end){ showEnding(node.end); return; }
+  if(node.next){ showNode(node.next); return; }
+}
+function renderChoices(list){
+  choicesEl.innerHTML='';
+  list.forEach(function(c){
+    var b=document.createElement('button');
+    b.textContent=c.t;
+    b.onclick=function(){
+      lastChoice=Date.now();
+      choicesEl.classList.remove('on');choicesEl.innerHTML='';
+      if(c.aff){ for(var k in c.aff) state.aff[k]=(state.aff[k]||0)+c.aff[k]; }
+      var nx=(typeof c.next==='function')?c.next():c.next;
+      showNode(nx);
+    };
+    choicesEl.appendChild(b);
+  });
+  choicesEl.classList.add('on');
+}
+function showChapter(text,cb){
+  chapterEl.querySelector('.ct').textContent=text;
+  chapterEl.classList.add('on');
+  setTimeout(function(){ chapterEl.classList.remove('on'); setTimeout(cb,650); },1500);
+}
+function unlock(code){
+  try{
+    var a=JSON.parse(localStorage.getItem(UNLOCK)||'[]');
+    if(a.indexOf(code)<0){ a.push(code); localStorage.setItem(UNLOCK,JSON.stringify(a)); }
+  }catch(e){}
+}
+function showEnding(e){
+  unlock(e.code);state.running=false;
+  document.getElementById('eLabel').textContent=e.label;
+  document.getElementById('eTitle').textContent=e.title;
+  document.getElementById('eDesc').innerHTML=
+    (e.desc?'<div>'+esc(e.desc)+'</div>':'')+
+    (e.epi?'<div class="ep">'+(e.after?'＜后日谈＞':'＜后记＞')+'<br>'+esc(e.epi)+'</div>':'');
+  refreshTitle();
+  var ea=document.getElementById('eAfter');
+  if(e.after){
+    ea.style.display='';
+    ea.onclick=function(){
+      stage.classList.remove('ended');
+      document.getElementById('ending').classList.remove('on');
+      state.running=true;
+      dlg.classList.add('on');
+      showNode(e.after);
+    };
+  } else { ea.style.display='none'; }
+  stage.classList.add('ended');
+  document.getElementById('ending').classList.add('on');
+}
+
+/* ---------- 存档 ---------- */
+function saveSlot(s){
+  if(!state.node) return false;
+  var d={node:state.node,i:state.i,mode:state.mode,aff:state.aff,name:state.name,
+    time:new Date().toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}),
+    text:((state.lines[state.i]||state.lines[state.lines.length-1]||{}).t||'').slice(0,24)};
+  try{ localStorage.setItem(SAVE+s,JSON.stringify(d)); return true; }catch(e){ return false; }
+}
+function readSlot(s){
+  try{ var r=localStorage.getItem(SAVE+s); return r?JSON.parse(r):null; }catch(e){ return null; }
+}
+
+/* ---------- 弹窗 ---------- */
+function openModal(title,html,acts){
+  mTitle.textContent=title;mBody.innerHTML=html;mActs.innerHTML='';
+  (acts||[]).forEach(function(a){
+    var b=document.createElement('button');
+    b.className='btn'+(a.gray?' gray':'');
+    b.textContent=a.t;
+    b.onclick=function(){ if(a.fn)a.fn(); else closeModal(); };
+    mActs.appendChild(b);
+  });
+  modal.classList.add('on');
+}
+function closeModal(){
+  modal.classList.remove('on');
+  if(cfg.auto && state.running && !typing && !choicesEl.classList.contains('on') && !chapterEl.classList.contains('on')){
+    clearTimeout(autoTimer); autoTimer=setTimeout(advance,600);
+  }
+}
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function openLog(){
+  if(!state.hist.length){ openModal('记录','<div style="opacity:.5">还没有任何对白。</div>',[{t:'关闭'}]); return; }
+  var h=state.hist.slice(-80).map(function(x){
+    return '<div class="logline">'+(x.n?'<b>'+esc(x.n)+'</b>':'')+esc(x.t)+'</div>';
+  }).join('');
+  openModal('回想',h,[{t:'关闭'}]);
+}
+
+function openSlots(kind){
+  var h='';
+  for(var i=1;i<=4;i++){
+    var d=readSlot(i);
+    h+='<div class="slot" data-s="'+i+'"><div class="n">存档位 '+i+'</div><div class="d">'+
+       (d?(esc(d.time)+'<br>'+esc(d.text||'')):'空')+'</div></div>';
+  }
+  openModal(kind==='save'?'存档':'读档',h,[{t:'关闭'}]);
+  Array.prototype.forEach.call(mBody.querySelectorAll('.slot'),function(el){
+    el.onclick=function(){
+      var s=el.dataset.s;
+      if(kind==='save'){
+        if(saveSlot(s)){ closeModal(); toast('已保存到存档位 '+s); }
+      }else{
+        var d=readSlot(s);
+        if(!d){ toast('这个存档位是空的'); return; }
+        closeModal(); doLoad(d);
+      }
+    };
+  });
+}
+function doLoad(d){
+  if(!d||!d.node||!N[d.node]){ toast('存档版本过旧，无法读取'); return; }
+  state.mode=d.mode||'normal';state.hist=[];
+  var _a=d.aff||{};state.aff={su:_a.su||0,xia:_a.xia||0,jiang:_a.jiang||0,shen:_a.shen||0};
+  state.name=d.name||'陈屿';
+  clearInterval(typer);clearTimeout(autoTimer);typing=false;
+  document.querySelector('#menu button[data-act="skip"]').classList.remove('active');clearInterval(skipTimer);skipTimer=null;
+  stage.classList.remove('ended');
+  document.getElementById('title').classList.remove('on');
+  document.getElementById('ending').classList.remove('on');
+  state.running=true;
+  modeTag.textContent=(state.mode==='close')?'暧昧模式':'普通模式';
+  spriteEl.classList.toggle('hide',!cfg.sprite);
+  spriteEl.classList.remove('on');curSprite=null;lastChoice=0;
+  choicesEl.classList.remove('on');choicesEl.innerHTML='';
+  chapterEl.classList.remove('on');
+  showNode(d.node,d.i);
+  toast('已读取存档');
+}
+
+var toastTimer=null;
+function toast(msg){
+  toastEl.textContent=msg;toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ toastEl.classList.remove('on'); },1500);
+}
+
+function openGallery(){
+  var a=[];try{a=JSON.parse(localStorage.getItem(UNLOCK)||'[]');}catch(e){}
+  var valid=Object.keys(ENDINGS).filter(function(k){return a.indexOf(k)>=0;});
+  var h='<div class="grid">';
+  Object.keys(ENDINGS).forEach(function(k){
+    var e=ENDINGS[k],un=a.indexOf(k)>=0;
+    h+='<div class="cell '+(un?'un':'lock')+'"><div class="c1">'+e.label+'</div><div class="c2">'+
+       (un?esc(e.title):'？？？')+'</div></div>';
+  });
+  h+='</div>';
+  openModal('结局回廊 · 已解锁 '+valid.length+' / 19',h,[{t:'关闭'}]);
+}
+
+function openConfig(){
+  var h=''+
+   '<div class="row"><span>文字速度</span><div class="seg" data-k="speed">'+
+     '<button data-v="46">慢</button><button data-v="26">普通</button><button data-v="10">快</button></div></div>'+
+   '<div class="row"><span>自动播放</span><div class="seg" data-k="auto">'+
+     '<button data-v="1">开</button><button data-v="0">关</button></div></div>'+
+   '<div class="row"><span>显示立绘</span><div class="seg" data-k="sprite">'+
+     '<button data-v="1">开</button><button data-v="0">关</button></div></div>';
+  openModal('设置',h,[{t:'关闭'}]);
+  Array.prototype.forEach.call(mBody.querySelectorAll('.seg'),function(seg){
+    var k=seg.dataset.k;
+    var curNow=String(k==='speed'?cfg.speed:(cfg[k]?1:0));
+    Array.prototype.forEach.call(seg.querySelectorAll('button'),function(b){
+      if(b.dataset.v===curNow) b.classList.add('on');
+      b.onclick=function(){
+        Array.prototype.forEach.call(seg.querySelectorAll('button'),function(x){x.classList.remove('on');});
+        b.classList.add('on');
+        if(k==='speed') cfg.speed=parseInt(b.dataset.v,10);
+        else cfg[k]=(b.dataset.v==='1');
+        saveCfg();
+        if(k==='auto'){
+          var ab=document.querySelector('#menu button[data-act="auto"]');
+          if(ab) ab.classList.toggle('active',cfg.auto);
+        }
+        if(k==='sprite'){
+          spriteEl.classList.toggle('hide',!cfg.sprite);
+          if(cfg.sprite) setSprite(curSprite);
+        }
+      };
+    });
+  });
+}
+
+/* ---------- 交互 ---------- */
+function doAdvance(){
+  if(!state.running) return;
+  if(modal.classList.contains('on')) return;
+  if(choicesEl.classList.contains('on')) return;
+  if(Date.now()-lastChoice<350) return;
+  advance();
+}
+dlg.addEventListener('click',function(e){ e.stopPropagation(); doAdvance(); });
+stage.addEventListener('click',function(e){
+  if(e.target.closest('#dialog')||e.target.closest('#menu')||e.target.closest('#choices')||
+     e.target.closest('#modal')||e.target.closest('.screen')) return;
+  doAdvance();
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');
+  if(b&&b.parentNode&&b.parentNode.id!=='choices') b.blur();
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){ if(modal.classList.contains('on')){ closeModal(); return; } }
+  if(!state.running) return;
+  if(modal.classList.contains('on')) return;
+  if(e.key===' '||e.key==='Enter'){ e.preventDefault(); doAdvance(); }
+});
+
+document.getElementById('menu').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  var act=b.dataset.act;
+  if(act==='log') openLog();
+  else if(act==='auto'){
+    cfg.auto=!cfg.auto;saveCfg();
+    b.classList.toggle('active',cfg.auto);
+    clearTimeout(autoTimer);
+    if(cfg.auto){ autoTimer=setTimeout(advance,700); }
+    toast(cfg.auto?'自动播放：开':'自动播放：关');
+  }
+  else if(act==='skip'){
+    var on=!b.classList.contains('active');
+    b.classList.toggle('active',on);
+    clearInterval(skipTimer);
+    if(on){
+      skipTimer=setInterval(function(){
+        if(!state.running||!b.classList.contains('active')){clearInterval(skipTimer);skipTimer=null;return;}
+        if(choicesEl.classList.contains('on')||modal.classList.contains('on')||chapterEl.classList.contains('on'))return;
+        advance();
+      },90);
+    }
+  }
+  else if(act==='save') openSlots('save');
+  else if(act==='load') openSlots('load');
+  else if(act==='config') openConfig();
+  else if(act==='title') backToTitle(true);
+});
+
+function backToTitle(ask){
+  var go=function(){
+    clearInterval(typer);clearTimeout(autoTimer);typing=false;state.running=false;
+    stage.classList.remove('ended');
+    document.getElementById('ending').classList.remove('on');
+    document.getElementById('title').classList.add('on');
+    choicesEl.classList.remove('on');dlg.classList.remove('on');chapterEl.classList.remove('on');
+    spriteEl.classList.remove('on');curSprite=null;
+    document.querySelector('#menu button[data-act="skip"]').classList.remove('active');
+    clearInterval(skipTimer);skipTimer=null;
+  };
+  if(ask){
+    openModal('回到标题','当前进度如果不存档就会丢失，确定要回到标题吗？',[
+      {t:'继续游戏',gray:true},
+      {t:'回到标题',fn:function(){ closeModal(); go(); }}
+    ]);
+  } else go();
+}
+
+/* ---------- 标题 ---------- */
+document.getElementById('titleMenu').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  var act=b.dataset.act;
+  if(act==='new') askMode();
+  else if(act==='hidden') askHidden();
+  else if(act==='load') openSlots('load');
+  else if(act==='gallery') openGallery();
+  else if(act==='config') openConfig();
+});
+
+function hasAllTrue(){
+  try{
+    var a=JSON.parse(localStorage.getItem(UNLOCK)||'[]');
+    return ['su_true','xia_true','jiang_true','shen_true'].every(function(k){ return a.indexOf(k)>=0; });
+  }catch(e){ return false; }
+}
+function refreshTitle(){
+  var el=document.getElementById('tHidden');
+  if(el) el.style.display=hasAllTrue()?'':'none';
+}
+function askHidden(){
+  var h='<div style="font-size:calc(var(--s)*1.15);line-height:1.95">梅雨季结束后的第一天。<br>'+
+    '四条真结局全部达成后开启的隐藏章节，共 6 幕，没有分支，只有最后一处抉择。</div>'+
+    '<div style="display:flex;gap:calc(var(--s)*.8);margin-top:calc(var(--s)*1.4)">'+
+    '<button class="btn" data-hm="normal" style="flex:1;text-align:left;padding:calc(var(--s)*1.2)">'+
+      '<b style="display:block;font-size:calc(var(--s)*1.35);margin-bottom:calc(var(--s)*.3)">普通模式</b>'+
+      '<span style="font-size:calc(var(--s)*1.05);opacity:.7">心理描写为主，全程含蓄</span></button>'+
+    '<button class="btn" data-hm="close" style="flex:1;text-align:left;padding:calc(var(--s)*1.2)">'+
+      '<b style="display:block;font-size:calc(var(--s)*1.35);margin-bottom:calc(var(--s)*.3)">暧昧模式</b>'+
+      '<span style="font-size:calc(var(--s)*1.05);opacity:.7">保留亲密互动差分</span></button>'+
+    '</div>';
+  openModal('第二十四天',h,[{t:'取消',gray:true}]);
+  Array.prototype.forEach.call(mBody.querySelectorAll('button[data-hm]'),function(btn){
+    btn.onclick=function(){ closeModal(); startHidden(btn.dataset.hm); };
+  });
+}
+function startHidden(mode){
+  state.mode=mode;state.aff={su:0,xia:0,jiang:0,shen:0};state.hist=[];state.running=true;
+  modeTag.textContent=(mode==='close')?'暧昧模式':'普通模式';
+  document.getElementById('title').classList.remove('on');
+  document.getElementById('ending').classList.remove('on');
+  spriteEl.classList.toggle('hide',!cfg.sprite);
+  spriteEl.classList.remove('on');curSprite=null;
+  stage.classList.remove('ended');
+  state.node=null;state.lines=[];state.i=0;
+  showChapter('第二十四天',function(){ showNode('h1'); });
+}
+
+function askMode(){
+  var h='<div style="font-size:calc(var(--s)*1.15);line-height:1.9">'+
+    '本作共 4 条角色线、19 个结局。两种模式剧情相同，区别在于「暧昧模式」会额外出现接吻、拥抱、靠肩、轻咬等亲密场景。四条线的真结局都有各自的「后日谈」；四条真结局全部达成后，标题页会开启隐藏章节「第二十四天」。</div>'+
+    '<div style="display:flex;gap:calc(var(--s)*.8);margin-top:calc(var(--s)*1.4)">'+
+    '<button class="btn" data-m="normal" style="flex:1;text-align:left;padding:calc(var(--s)*1.2)">'+
+      '<b style="display:block;font-size:calc(var(--s)*1.35);margin-bottom:calc(var(--s)*.3)">普通模式</b>'+
+      '<span style="font-size:calc(var(--s)*1.05);opacity:.7">心理描写为主，全程含蓄</span></button>'+
+    '<button class="btn" data-m="close" style="flex:1;text-align:left;padding:calc(var(--s)*1.2)">'+
+      '<b style="display:block;font-size:calc(var(--s)*1.35);margin-bottom:calc(var(--s)*.3)">暧昧模式</b>'+
+      '<span style="font-size:calc(var(--s)*1.05);opacity:.7">额外解锁亲密互动场景</span></button>'+
+    '</div>';
+  openModal('选择模式',h,[{t:'取消',gray:true}]);
+  Array.prototype.forEach.call(mBody.querySelectorAll('button[data-m]'),function(btn){
+    btn.onclick=function(){ closeModal(); startGame(btn.dataset.m); };
+  });
+}
+
+document.getElementById('eBack').addEventListener('click',function(){ backToTitle(false); });
+document.getElementById('eGal').addEventListener('click',openGallery);
+
+function startGame(mode){
+  state.mode=mode;state.aff={su:0,xia:0,jiang:0,shen:0};state.hist=[];state.running=true;
+  modeTag.textContent=(mode==='close')?'暧昧模式':'普通模式';
+  document.getElementById('title').classList.remove('on');
+  document.getElementById('ending').classList.remove('on');
+  spriteEl.classList.toggle('hide',!cfg.sprite);
+  spriteEl.classList.remove('on');curSprite=null;
+  stage.classList.remove('ended');
+  state.node=null;state.lines=[];state.i=0;
+  showNode('p0');
+}
+
+/* ---------- 预取 ---------- */
+function preloadAll(){
+  ['rain','classroom'].forEach(function(k){ var i=new Image(); i.src=BG[k]; });
+}
+function preloadRest(){
+  ['library','field','roof','artroom','river','store'].forEach(function(k){ var i=new Image(); i.src=BG[k]; });
+  Object.keys(SPR).forEach(function(k){ var j=new Image(); j.src=SPR[k]; });
+}
+window.addEventListener('load',function(){ setTimeout(preloadRest,1500); });
+
+scale();
+preloadAll();
+refreshTitle();
+</script>
+</body>
+</html>

@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>白夜将尽</title>
+<link rel="preload" as="image" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z0qzb1p2Uoo8Ekxq1mUcllSfnUc">
+<link rel="preload" as="image" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Q2ynbdL9koZujuxgPKLckH3Jnad">
+<link rel="preload" as="image" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YaoHbkiqMozAEmxwqvrczlT3n6d">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--s:8px}
+html,body{height:100%;background:#000;overflow:hidden}
+body{
+  font-family:'Noto Serif SC','Songti SC','STSong',serif;
+  color:#f2f2f2;display:flex;align-items:center;justify-content:center;
+  -webkit-font-smoothing:antialiased;
+}
+#stage{
+  position:relative;width:min(100vw,177.78vh);height:min(100dvh,56.25vw);
+  background:#0a0b0d;overflow:hidden;user-select:none;
+}
+/* ---------- 背景 ---------- */
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .9s ease}
+.bg.on{opacity:1}
+#shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.26) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,0) 62%,rgba(0,0,0,.45) 100%)}
+/* ---------- 立绘 ---------- */
+#sprite{
+  position:absolute;left:50%;bottom:0;height:94%;
+  transform:translateX(-50%);opacity:0;transition:opacity .4s ease;
+  pointer-events:none;display:flex;align-items:flex-end;justify-content:center;
+}
+#sprite.on{opacity:1}
+#sprite img{height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+#sprite.hide{display:none}
+/* ---------- 顶部 ---------- */
+#topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;
+  padding:calc(var(--s)*1.3) calc(var(--s)*1.7);z-index:40;pointer-events:none}
+#modeTag{font-size:calc(var(--s)*1.1);letter-spacing:.14em;color:#fff;
+  background:rgba(10,11,14,.7);border:1px solid rgba(255,255,255,.22);
+  padding:calc(var(--s)*.35) calc(var(--s)*1)}
+#menu{display:flex;gap:calc(var(--s)*.4);pointer-events:auto;transition:opacity .3s}
+#stage.ended #menu,#stage.ended #modeTag{opacity:0;pointer-events:none}
+#menu button{
+  font-family:inherit;font-size:calc(var(--s)*1.1);color:#e8e8e8;letter-spacing:.06em;
+  background:rgba(10,11,14,.62);border:1px solid rgba(255,255,255,.18);
+  padding:calc(var(--s)*.4) calc(var(--s)*.85);cursor:pointer;transition:.18s;
+}
+#menu button:hover{background:rgba(122,46,40,.55);border-color:rgba(217,204,182,.7)}
+#menu button.active{background:rgba(142,52,44,.80);border-color:#d9ccb6}
+/* ---------- 对话框 ---------- */
+#dialog{
+  position:absolute;left:0;right:0;bottom:0;height:29%;
+  background:linear-gradient(180deg,rgba(9,10,12,.82),rgba(4,5,7,.94));
+  border-top:1px solid rgba(255,255,255,.22);
+  padding:calc(var(--s)*3.2) calc(var(--s)*3.4) calc(var(--s)*2.2);
+  cursor:pointer;z-index:20;opacity:0;transition:opacity .3s;
+}
+#dialog.on{opacity:1}
+#namebox{
+  position:absolute;top:calc(var(--s)*-1.9);left:calc(var(--s)*2.6);
+  min-width:calc(var(--s)*10);text-align:center;
+  background:rgba(19,20,23,.96);border:1px solid rgba(202,190,168,.45);
+  padding:calc(var(--s)*.4) calc(var(--s)*1.6);
+  font-size:calc(var(--s)*1.3);letter-spacing:.1em;color:#dce9ff;
+  opacity:0;transition:.2s;
+}
+#namebox.on{opacity:1}
+#text{font-size:calc(var(--s)*1.72);line-height:1.95;letter-spacing:.02em;color:#f4f4f4;max-height:100%;overflow:hidden}
+#next{position:absolute;right:calc(var(--s)*2);bottom:calc(var(--s)*1.2);
+  font-size:calc(var(--s)*1.2);color:#d9ccb6;opacity:0;animation:blink 1.4s infinite}
+#next.on{opacity:1}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:.95}}
+/* ---------- 选项 ---------- */
+#choices{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+  gap:calc(var(--s)*1.3);z-index:50;background:rgba(0,0,0,.36)}
+#choices.on{display:flex}
+#choices button{
+  width:min(62%,calc(var(--s)*74));font-family:inherit;font-size:calc(var(--s)*1.5);
+  color:#eef3ff;text-align:left;padding:calc(var(--s)*1.3) calc(var(--s)*2.2);
+  background:linear-gradient(180deg,rgba(24,34,56,.95),rgba(14,20,34,.95));
+  border:1px solid rgba(140,180,240,.45);cursor:pointer;transition:.18s;
+  box-shadow:0 calc(var(--s)*.5) calc(var(--s)*1.4) rgba(0,0,0,.45);
+}
+#choices button:hover{background:linear-gradient(180deg,rgba(56,96,160,.95),rgba(30,50,86,.95));border-color:#d9ccb6;transform:translateX(calc(var(--s)*.3))}
+/* ---------- 章节 ---------- */
+#chapter{position:absolute;inset:0;background:#04060c;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:calc(var(--s)*1.6);z-index:70;opacity:0;pointer-events:none;transition:opacity .7s}
+#chapter.on{opacity:1;pointer-events:auto}
+#chapter .ct{font-family:'Noto Serif SC',serif;font-size:calc(var(--s)*2.2);letter-spacing:.3em;color:#e6eefc;text-indent:.3em}
+#chapter .cs{width:calc(var(--s)*10);height:1px;background:rgba(217,204,182,.6)}
+/* ---------- 全屏层 ---------- */
+.screen{position:absolute;inset:0;z-index:90;display:none;align-items:center;justify-content:center}
+.screen.on{display:flex}
+/* 标题 */
+#title{
+  flex-direction:column;justify-content:center;
+  background:linear-gradient(180deg,rgba(8,10,12,.58),rgba(4,5,7,.88)),
+  url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LgEObbQTdojzhbx4f7hcJm38nzh") center/cover;
+}
+#logo{font-family:'Noto Serif SC',serif;font-size:calc(var(--s)*7.2);font-weight:600;letter-spacing:.2em;text-indent:.2em;
+  color:#fff;text-shadow:0 calc(var(--s)*.4) calc(var(--s)*1.6) rgba(0,0,0,.8);line-height:1.1}
+#logoSub{font-size:calc(var(--s)*1.15);letter-spacing:.3em;color:rgba(255,255,255,.7);margin-top:calc(var(--s)*1.2);text-indent:.3em}
+#titleMenu{margin-top:calc(var(--s)*4.2);display:flex;flex-direction:column;gap:calc(var(--s)*.8);align-items:center}
+#titleMenu button{
+  width:calc(var(--s)*24);font-family:'Noto Serif SC',serif;font-size:calc(var(--s)*1.5);letter-spacing:.24em;text-indent:.24em;
+  color:#efe6d6;background:rgba(10,16,28,.55);border:1px solid rgba(217,204,182,.35);
+  padding:calc(var(--s)*.95) 0;cursor:pointer;transition:.2s;
+}
+#titleMenu button:hover{background:rgba(52,96,164,.7);border-color:#d9ccb6}
+#footNote{position:absolute;bottom:calc(var(--s)*1.6);width:100%;text-align:center;font-size:calc(var(--s)*.95);color:rgba(255,255,255,.45)}
+/* 弹窗 */
+#modal{background:rgba(0,0,0,.7)}
+.box{
+  width:min(72%,calc(var(--s)*68));max-height:80%;
+  background:linear-gradient(180deg,rgba(20,28,44,.98),rgba(10,11,14,.98));
+  border:1px solid rgba(202,190,168,.35);
+  display:flex;flex-direction:column;padding:calc(var(--s)*2.2);
+}
+.box h2{font-family:'Noto Serif SC',serif;font-size:calc(var(--s)*1.6);font-weight:600;letter-spacing:.2em;
+  color:#dce9ff;padding-bottom:calc(var(--s)*1.2);border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:calc(var(--s)*1.4)}
+.box .body{overflow-y:auto;font-size:calc(var(--s)*1.2);line-height:1.9;color:#dfe6f2;flex:1;padding-right:calc(var(--s)*.4)}
+.box .body::-webkit-scrollbar{width:4px}
+.box .body::-webkit-scrollbar-thumb{background:rgba(202,190,168,.5)}
+.box .acts{display:flex;gap:calc(var(--s)*.8);justify-content:flex-end;margin-top:calc(var(--s)*1.6)}
+.btn{font-family:inherit;font-size:calc(var(--s)*1.15);letter-spacing:.1em;color:#efe6d6;
+  background:rgba(40,70,120,.65);border:1px solid rgba(217,204,182,.4);
+  padding:calc(var(--s)*.7) calc(var(--s)*1.8);cursor:pointer;transition:.18s}
+.btn:hover{background:rgba(150,52,44,.92);border-color:#d9ccb6}
+.btn.gray{background:rgba(40,44,56,.7);border-color:rgba(255,255,255,.2)}
+.btn.gray:hover{background:rgba(70,76,92,.9);border-color:rgba(255,255,255,.4)}
+/* 日志 */
+.logline{padding:calc(var(--s)*.55) 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.logline b{color:#d9ccb6;font-weight:500;margin-right:calc(var(--s)*.7)}
+/* 存档 */
+.slot{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*1);
+  padding:calc(var(--s)*1) calc(var(--s)*1.2);border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.03);margin-bottom:calc(var(--s)*.7);cursor:pointer;transition:.18s}
+.slot:hover{border-color:#d9ccb6;background:rgba(80,130,200,.18)}
+.slot .n{color:#d9ccb6;font-size:calc(var(--s)*1.15);letter-spacing:.1em}
+.slot .d{font-size:calc(var(--s)*1);color:rgba(230,238,252,.55);text-align:right;line-height:1.5}
+/* 结局回廊 */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--s)*.5)}
+.cell{border:1px solid rgba(255,255,255,.12);padding:calc(var(--s)*.7);background:rgba(255,255,255,.03)}
+.cell.un{border-color:rgba(202,190,168,.5);background:rgba(120,66,56,.20)}
+.cell .c1{font-size:calc(var(--s)*.9);letter-spacing:.16em;color:#d9ccb6;margin-bottom:calc(var(--s)*.35)}
+.cell .c2{font-family:'Noto Serif SC',serif;font-size:calc(var(--s)*1.12);color:#eef3ff;line-height:1.5}
+.cell.lock .c2{color:rgba(255,255,255,.25)}
+/* 设置 */
+.row{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--s)*.9) 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.row span{font-size:calc(var(--s)*1.15)}
+.seg{display:flex;gap:calc(var(--s)*.35)}
+.seg button{font-family:inherit;font-size:calc(var(--s)*1.05);color:#dfe6f2;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.18);padding:calc(var(--s)*.4) calc(var(--s)*1.1);cursor:pointer}
+.seg button.on{background:rgba(150,52,44,.92);border-color:#d9ccb6;color:#fff}
+/* 结局画面 */
+#ending{flex-direction:column;background:rgba(3,6,12,.93);gap:calc(var(--s)*1.2);text-align:center;padding:calc(var(--s)*3)}
+#ending .el{font-size:calc(var(--s)*1.1);letter-spacing:.45em;color:#d9ccb6;text-indent:.45em}
+#ending .et{font-family:'Noto Serif SC',serif;font-size:calc(var(--s)*4.2);letter-spacing:.18em;text-indent:.18em;color:#fff}
+#ending .ed{font-size:calc(var(--s)*1.2);line-height:1.95;color:rgba(236,242,252,.65);max-width:calc(var(--s)*60)}
+#ending .eb{display:flex;gap:calc(var(--s)*.9);margin-top:calc(var(--s)*2)}
+#ending .ed .ep{margin-top:calc(var(--s)*1.3);padding-top:calc(var(--s)*1.1);border-top:1px solid rgba(255,255,255,.14);font-size:calc(var(--s)*1.02);line-height:2;color:rgba(236,242,252,.5);text-align:left}
+/* 提示 */
+#toast{position:absolute;left:50%;bottom:calc(var(--s)*22);transform:translateX(-50%);
+  background:rgba(12,13,16,.94);border:1px solid rgba(202,190,168,.5);color:#efe6d6;
+  padding:calc(var(--s)*.7) calc(var(--s)*1.8);font-size:calc(var(--s)*1.1);z-index:130;
+  opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1}
+/* 竖屏 */
+#stage.portrait{width:100vw;height:100dvh}
+#stage.portrait #sprite{height:56%}
+#stage.portrait #dialog{height:31%;padding:calc(var(--s)*3) calc(var(--s)*2.4) calc(var(--s)*2)}
+#stage.portrait #text{font-size:calc(var(--s)*1.6)}
+#stage.portrait #namebox{font-size:calc(var(--s)*1.2);top:calc(var(--s)*-1.7);left:calc(var(--s)*1.6)}
+#stage.portrait #menu button{font-size:calc(var(--s)*.95);padding:calc(var(--s)*.35) calc(var(--s)*.55)}
+#stage.portrait #modeTag{font-size:calc(var(--s)*.95)}
+#stage.portrait #logo{font-size:calc(var(--s)*6)}
+#stage.portrait #titleMenu button{width:calc(var(--s)*20);font-size:calc(var(--s)*1.3)}
+#stage.portrait #choices button{width:88%;font-size:calc(var(--s)*1.3)}
+#stage.portrait .box{width:92%;padding:calc(var(--s)*1.8)}
+#stage.portrait .box .body{font-size:calc(var(--s)*1.1)}
+#stage.portrait .grid{grid-template-columns:repeat(2,1fr)}
+#stage.portrait #ending .et{font-size:calc(var(--s)*3.2)}
+#stage.portrait #ending .ed{max-width:88%;font-size:calc(var(--s)*1.1)}
+
+/* ---------- 第二部覆写：冷灰蓝 + 铁锈红 ---------- */
+#menu button,.btn,.seg button,#modal h2,.ct,.cs,#toast,#logoSub,#footNote{font-family:'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif}
+#text{line-height:2.02;letter-spacing:.035em;color:#f0ece4}
+#namebox span{letter-spacing:.16em;color:#d9cbb2}
+#stage::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:60;opacity:.05;
+  background-image:repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 3px)}
+#logo{letter-spacing:.14em}
+
+/* 合并站：标题页返回作品选择 */
+#titleMenu .titleBack{display:block;width:calc(var(--s)*20);text-align:center;
+ font-size:calc(var(--s)*1.08);letter-spacing:.26em;color:rgba(232,232,232,.5);
+ text-decoration:none;padding:calc(var(--s)*.5) 0;border:1px solid transparent;
+ transition:.25s;margin-top:calc(var(--s)*.5)}
+#titleMenu .titleBack:hover{color:#f2f2f2;border-color:rgba(217,204,182,.5)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg" id="bgA"></div>
+  <div class="bg" id="bgB"></div>
+  <div id="sprite"><img id="spImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
+  <div id="shade"></div>
+
+  <div id="topbar">
+    <div id="modeTag">普通模式</div>
+    <div id="menu">
+      <button data-act="log">记录</button>
+      <button data-act="auto">自动</button>
+      <button data-act="skip">快进</button>
+      <button data-act="save">存档</button>
+      <button data-act="load">读档</button>
+      <button data-act="config">设置</button>
+      <button data-act="title">标题</button>
+    </div>
+  </div>
+
+  <div id="dialog">
+    <div id="namebox"><span id="name"></span></div>
+    <div id="text"></div>
+    <div id="next">▼</div>
+  </div>
+
+  <div id="choices"></div>
+  <div id="chapter"><div class="ct"></div><div class="cs"></div></div>
+
+  <!-- 标题画面 -->
+  <div id="title" class="screen on">
+    <div id="logo">白夜将尽</div>
+    <div id="logoSub">BEFORE THE WHITE NIGHTS END</div>
+    <div id="titleMenu">
+      <button data-act="hidden" id="tHidden" style="display:none">第二十年</button>
+      <button data-act="new">开始游戏</button>
+      <button data-act="load">读取存档</button>
+      <button data-act="gallery">结局回廊</button>
+      <button data-act="config">设置</button>
+      <a class="titleBack" href="./index.html">作品选择</a>
+    </div>
+    <div id="footNote">含拥抱、靠肩等亲密互动描写，无露骨内容 · 建议 15 岁以上游玩</div>
+  </div>
+
+  <!-- 结局画面 -->
+  <div id="ending" class="screen">
+    <div class="el" id="eLabel"></div>
+    <div class="et" id="eTitle"></div>
+    <div class="ed" id="eDesc"></div>
+    <div class="eb">
+      <button class="btn" id="eAfter" style="display:none">后日谈</button>
+      <button class="btn" id="eBack">回到标题</button>
+      <button class="btn gray" id="eGal">结局回廊</button>
+    </div>
+  </div>
+
+  <!-- 通用弹窗 -->
+  <div id="modal" class="screen">
+    <div class="box">
+      <h2 id="mTitle"></h2>
+      <div class="body" id="mBody"></div>
+      <div class="acts" id="mActs"></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<script>
+/* ===================== 资源 ===================== */
+var BG={
+  street:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HZgYbCwN6oFDuvx3Zt3cNxoVnGb',
+  room:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HuzwbDpdvo0A0Cx1azkcMSxmnYb',
+  boiler:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WdCqbbbKBo89MjxEED7cYxccnNy',
+  library:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JaJCbX2DPoMUnJxpp21cJEnGnbd',
+  neva:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LgEObbQTdojzhbx4f7hcJm38nzh',
+  club:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JcVBbkvQJo39eWxS2KlcGfiqnzc',
+  class:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E66YbPjefoVAGExvBIwcfKBunMh',
+  yard:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Smb9bD3emo80xRxsGe1cpWxqnEb'
+};
+var SPR={
+  katya:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z0qzb1p2Uoo8Ekxq1mUcllSfnUc',
+  vera:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Q2ynbdL9koZujuxgPKLckH3Jnad',
+  nadya:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YaoHbkiqMozAEmxwqvrczlT3n6d'
+};
+
+/* ===================== 剧本 ===================== */
+function L(n,t,o){var x={n:n,t:t};if(o){for(var k in o)x[k]=o[k];}return x;}
+var N={};
+
+/* ========== 序 · 白夜 ========== */
+N.p0={chapter:'序 · 白夜',next:'p1'};
+
+N.p1={bg:'street',lines:[
+  L('','列宁格勒的六月，夜里两点还能看清报纸上的小字。'),
+  L('','天不肯黑透，像有人忘了关灯，也像有人故意不关。'),
+  L('@me','我叫阿列克谢。他们都叫我阿廖沙。'),
+  L('','十七岁，住在瓦西里岛一栋一九六二年的楼里，五层，没有电梯，楼道里的灯泡永远在坏。'),
+  L('','父亲在基洛夫工厂开铣床，母亲在医院拖地。家里三个人，一间半屋子，中间挂一块布帘。')
+],next:'p2'};
+
+N.p2={bg:'room',lines:[
+  L('','毕业考结束的第三天，我把一叠纸塞进抽屉最底下。'),
+  L('','那是我写的诗。十七首，抄在一个硬壳本子上，封皮上写着「练习簿」。'),
+  L('','语文老师把它们退回来，说：写得不错，但是不要给别人看。'),
+  L('@me','为什么。'),
+  L('','她说：因为现在没有人需要这个。'),
+  L('','她说得很温和，像在告诉我明天可能下雨。')
+],next:'p3'};
+
+N.p3={bg:'boiler',sp:'katya',lines:[
+  L('','晚上我去锅炉房。老谢尔盖把这里借给一支乐队排练，条件是不许在墙上钉钉子。'),
+  L('','乐队的贝斯手叫卡佳。十八岁，头发剪得比我还短，皮夹克的袖口磨出了线。'),
+  L('卡佳','你来了。纸带了没有。'),
+  L('@me','带了。'),
+  L('卡佳','那就写。我们下周要唱一首新的，词还没人填。'),
+  L('','她把一支铅笔丢给我，笔杆上有牙印。')
+],choices:[
+  {t:'问她为什么找我写。',aff:{katya:2},next:'p3a'},
+  {t:'什么也不问，先坐下来写。',aff:{katya:1},next:'p3b'},
+  {t:'说我不太会写歌词。',aff:{katya:0},next:'p3c'}
+]};
+
+N.p3a={bg:'boiler',sp:'katya',lines:[
+  L('卡佳','因为你写的东西不像报纸。'),
+  L('卡佳','我们这儿到处是报纸。墙上、广播里、连面包袋上都印着口号。'),
+  L('卡佳','我不要那个。我要一句能让人在深夜想起来的话。'),
+  L('@me','你怎么知道我写的东西不像报纸。'),
+  L('卡佳','你上次在楼道里念给我听。你忘了。我记得。')
+],next:'p4'};
+
+N.p3b={bg:'boiler',sp:'katya',lines:[
+  L('','我坐下，把纸铺在音箱上开始写。她就在旁边调弦，一根一根，很慢。'),
+  L('','调完之后她没有弹，只是把手指按在弦上，让它闷着响。'),
+  L('卡佳','你写字的时候不抬头。'),
+  L('@me','抬头会忘。'),
+  L('卡佳','……那就别抬。')
+],next:'p4'};
+
+N.p3c={bg:'boiler',sp:'katya',lines:[
+  L('@me','我不太会写歌词，我写的是那种……没人看的东西。'),
+  L('卡佳','那正好。我们的歌也没人听。'),
+  L('','她说这话的时候没有自嘲的意思，只是陈述，像在报天气。'),
+  L('卡佳','没人看的东西才写得真。写给一万个人看的，那是汇报。')
+],next:'p4'};
+
+N.p4={bg:'library',sp:'vera',lines:[
+  L('','第二天下午，我去区图书馆还书。'),
+  L('','阅览厅里只有一个女孩在。她把一本书摊在桌上，正用胶水粘一页快要掉下来的纸。'),
+  L('','她叫薇拉，和我同校，文科班，永远坐在窗边第三排。'),
+  L('薇拉','……这一页被撕掉了。不是掉了，是撕的。'),
+  L('@me','谁撕的。'),
+  L('薇拉','不知道。书是五十年代印的，撕的人可能已经不在了。')
+],choices:[
+  {t:'帮她把剩下的书页对好。',aff:{vera:2},next:'p4a'},
+  {t:'问这本书是谁写的。',aff:{vera:2},next:'p4b'},
+  {t:'站着看一会儿，然后走开。',aff:{vera:0},next:'p4c'}
+]};
+
+N.p4a={bg:'library',sp:'vera',lines:[
+  L('','我坐下来，把散开的书页按顺序排。她的手指很凉，碰到的时候缩了一下。'),
+  L('薇拉','谢谢。'),
+  L('@me','少了一页，粘回去也不完整了。'),
+  L('薇拉','我知道。'),
+  L('薇拉','但空着的那一页，比撕掉的那一页更让人记得住。')
+],next:'p5'};
+
+N.p4b={bg:'library',sp:'vera',lines:[
+  L('薇拉','一个死掉的女人写的。她一生只出过两本薄薄的书。'),
+  L('薇拉','她儿子被抓走的时候，她在监狱外面排了十七个月的队，就为了递一个包裹进去。'),
+  L('@me','后来呢。'),
+  L('薇拉','后来她把这些写成了诗。写得很短，像不敢多写。'),
+  L('','她说这些的时候声音很平，但手一直在摸那本书的边。')
+],next:'p5'};
+
+N.p4c={bg:'library',sp:'vera',lines:[
+  L('','我站了一会儿，什么也没说，转身走了。'),
+  L('','走到门口的时候，听见她在后面轻轻地说了一句什么，像在念，也像在道歉。'),
+  L('','我没有回头。那天的光很白，白得让人不好意思开口。')
+],next:'p5'};
+
+N.p5={bg:'yard',sp:'nadya',lines:[
+  L('','傍晚回院子，娜佳在长椅上坐着，脚边一只布袋，里面露出一截面包。'),
+  L('','她是我家楼下的邻居，技校毕业，分配在基洛夫工厂做检验。手上常年有机油味。'),
+  L('娜佳','排了两个半小时。黄油没了，只买到黑面包和一小袋糖。'),
+  L('@me','你妈又要说你了吧。'),
+  L('娜佳','她说这个月糖要留着。有人要来家里。')
+],choices:[
+  {t:'坐下来陪她。',aff:{nadya:2},next:'p5a'},
+  {t:'问她"有人要来"是谁。',aff:{nadya:1},next:'p5b'},
+  {t:'说一句"会好的"，然后上楼。',aff:{nadya:0},next:'p5c'}
+]};
+
+N.p5a={bg:'yard',sp:'nadya',lines:[
+  L('','我在她旁边坐下。长椅有一块板是松的，坐上去会响。'),
+  L('','院子里晾着的床单在动，白夜的风不大，但一直有。'),
+  L('娜佳','你身上有股煤灰味。又去锅炉房了？'),
+  L('@me','嗯。'),
+  L('娜佳','那地方冬天暖，夏天闷。跟我们车间一样。'),
+  L('','她把面包掰了一半递给我，没问我饿不饿。')
+],next:'p6'};
+
+N.p5b={bg:'yard',sp:'nadya',lines:[
+  L('@me','有人要来，是谁。'),
+  L('娜佳','厂里工段的一个人。三十四。'),
+  L('娜佳','我妈说他"稳当"。'),
+  L('','她说"稳当"这两个字的时候，像在说一件家具。'),
+  L('娜佳','我今年十八。我不着急。'),
+  L('娜佳','可是在这里，十八岁不着急，是他们觉得你有毛病。')
+],next:'p6'};
+
+N.p5c={bg:'yard',sp:'nadya',lines:[
+  L('@me','会好的。'),
+  L('','她抬眼看我，笑了一下，那个笑很短。'),
+  L('娜佳','你这句话，我们车间主任一天要说八遍。'),
+  L('','我上楼了。走到二楼拐角，听见她在下面把布袋提起来的声音。')
+],next:'p6'};
+
+N.p6={bg:'room',lines:[
+  L('','六月二十号，征兵办的名单贴在楼下的公告栏上。'),
+  L('','我的名字在上面。名字后面是一行小字：体检合格，待通知。'),
+  L('','母亲那天没吃饭。她坐在床边，把父亲的工作服翻过来又翻过去。'),
+  L('母亲','你爸当年也在这个名单上。'),
+  L('@me','我知道。'),
+  L('母亲','他回来的时候少了两根手指。他说是机器。'),
+  L('','她没有再说了。窗外的天到十一点还是白的。')
+],next:'p7'};
+
+N.p7={bg:'neva',lines:[
+  L('','夜里三点，我出了门。'),
+  L('','涅瓦河堤上有人钓鱼，有人喝酒，有人只是坐着，看那条不黑的天。'),
+  L('','我忽然想起她们三个人，想起三种完全不同的沉默。'),
+  L('','这个夏天之后，我们大概都会走。问题是，跟谁一起走一段。')
+],next:'p8'};
+
+N.p8={chapter:'分岔',bg:'neva',lines:[
+  L('','白夜最短，可它长得像一辈子。'),
+  L('','我站在堤岸上，决定这个夏天把时间花在哪里。')
+],choices:[
+  {t:'去锅炉房。那盘磁带还没有词。',aff:{katya:1},next:'k0'},
+  {t:'去图书馆。那本书还缺一页。',aff:{vera:1},next:'v0'},
+  {t:'去院子。那把长椅还松着一块板。',aff:{nadya:1},next:'n0'},
+  {t:'谁也不见。把这个夏天自己过完。',aff:{},next:'z0'}
+]};
+
+/* ========== 卡佳线 ========== */
+N.k0={chapter:'卡佳 · 黑面包',bg:'boiler',sp:'katya',lines:[
+  L('','乐队的名字叫「黑面包」。老谢尔盖说这名字不吉利，因为黑面包是配给的。'),
+  L('卡佳','吉利不吉利的，反正也上不了台。'),
+  L('','她把一盘磁带拍在我手上。外壳用圆珠笔写着：第一面 四首。'),
+  L('卡佳','我们自己录的。用两台录音机对着录，第二台是借的。'),
+  L('@me','这能听吗。'),
+  L('卡佳','不能。但能传。')
+],next:'k1'};
+
+N.k1={bg:'boiler',sp:'katya',lines:[
+  L('','排练到一半，音箱开始嗡嗡响。卡佳踢了它一脚，它安静了三秒，又开始嗡。'),
+  L('卡佳','老谢尔盖说这台机器比他还老。'),
+  L('@me','要不我看看。'),
+  L('卡佳','你会？')
+],choices:[
+  {t:'拆开后盖，把松掉的线接上。',aff:{katya:2},next:'k1a'},
+  {t:'把新写的词递给她，让她先唱。',aff:{katya:2},next:'k1b'},
+  {t:'说这音箱该扔了。',aff:{katya:0},next:'k1c'}
+]};
+
+N.k1a={bg:'boiler',sp:'katya',lines:[
+  L('','后盖打开，里面全是灰。我找到那根松了的线，用指甲把它按回去。'),
+  L('','音箱响了一声，干净了。'),
+  L('卡佳','……你还真会。'),
+  L('@me','我爸修机器，我看多了。'),
+  L('卡佳','那你以后别走。我们这儿缺一个会修东西的人。'),
+  L('','她说完自己也愣了半秒，然后低头去调弦。')
+],next:'k2'};
+
+N.k1b={bg:'boiler',sp:'katya',lines:[
+  L('','她拿着我的纸，站在灯下看，看了很久。'),
+  L('','然后她没有唱，只是把词念了一遍，声音很低，像在跟自己说话。'),
+  L('卡佳','"我们把音量开到最大，是为了听不见外面"。'),
+  L('卡佳','这句好。你别改。'),
+  L('@me','为什么。'),
+  L('卡佳','因为它不像歌词。它像一个人真的这么想过。')
+],next:'k2'};
+
+N.k1c={bg:'boiler',sp:'katya',lines:[
+  L('@me','这音箱该扔了，修不好。'),
+  L('卡佳','扔了就没有了。'),
+  L('@me','再买一个。'),
+  L('卡佳','拿什么买。你知道一台音箱多少钱吗。'),
+  L('','她把烟按在铁桶边上，没有再看我。')
+],next:'k2'};
+
+N.k2={bg:'street',sp:'katya',lines:[
+  L('','演出在城郊一个地下室，门口挂着「维修中」的牌子。'),
+  L('','开场前一小时，卡佳蹲在后巷抽烟。她抽得很慢，像在拖时间。'),
+  L('卡佳','我爸昨天问我，你那些琴声能换来什么。'),
+  L('@me','你怎么说。'),
+  L('卡佳','我说什么都换不来。'),
+  L('卡佳','他说那你别弹了。我说好。'),
+  L('','她把烟头踩灭。'),
+  L('卡佳','然后我今天还是来了。')
+],next:'k3'};
+
+N.k3={bg:'club',lines:[
+  L('','地下室挤了大概一百人。空气里全是汗、烟和潮气。'),
+  L('','灯是红的，只有一盏，照得所有人的脸都像在发烧。'),
+  L('','卡佳站到麦克风前，没有说话，直接开始。'),
+  L('','第一句是我写的。她唱得不算好，第二个字破了音。'),
+  L('','但是台下没有人笑。一百个人一起安静下来，那种安静是有重量的，压得人胸口发闷。'),
+  L('','唱到副歌，她的手举起来，台下也举起一片。')
+],next:'k3c'};
+
+N.k3c={modeOnly:'close',bg:'club',sp:'katya',lines:[
+  L('','散场后，后台只有一盏应急灯。她把贝斯靠在墙上，靠着墙坐下来。'),
+  L('卡佳','唱砸了。'),
+  L('@me','没有。'),
+  L('卡佳','第二句我忘了词，我自己编的。'),
+  L('@me','没人听出来。'),
+  L('','她笑了一下，然后把头靠在我肩上。'),
+  L('','她的头发上有烟味和铁锈味，肩膀很硬，像一块没打磨完的木头。'),
+  L('卡佳','让我靠三分钟。三分钟以后我就当没这回事。')
+],next:'k4'};
+
+N.k4={bg:'street',sp:'katya',lines:[
+  L('','三天后，俱乐部的门被查了。'),
+  L('','理由是「未经批准的聚集」。老谢尔盖说，是有人写了信。'),
+  L('','卡佳的贝斯被扣了。她站在台阶上看了很久，没有争，也没有哭。'),
+  L('卡佳','琴是借的。借的人下个月要。'),
+  L('@me','那怎么办。'),
+  L('卡佳','去莫斯科。那边有人能弄到，也有人愿意让我们唱。')
+],next:'k5'};
+
+N.k5={bg:'neva',sp:'katya',lines:[
+  L('','她说这句话的时候，我们坐在河堤上，天是灰蓝色的，很亮。'),
+  L('卡佳','我不问你去不去。'),
+  L('@me','为什么不问。'),
+  L('卡佳','问了你就得回答。回答了你就得负责。'),
+  L('卡佳','我不想让一句话决定你一辈子。')
+],choices:[
+  {t:'"我要去。"',aff:{katya:2},next:'k5a'},
+  {t:'"你留下。我们把琴要回来。"',aff:{katya:2},next:'k5b'},
+  {t:'什么也没说。',aff:{katya:0},next:'k5c'}
+]};
+
+N.k5a={bg:'neva',sp:'katya',lines:[
+  L('@me','我要去。'),
+  L('','她转过头看我，看了很久，像在确认我是不是随口说的。'),
+  L('卡佳','你知道去莫斯科意味着什么吗。'),
+  L('@me','意味着我得跟我妈说。'),
+  L('卡佳','……还有呢。'),
+  L('@me','意味着我不用在这个楼里等到九月。'),
+  L('','她低下头，笑了。这次笑得长一点。')
+],next:'k6'};
+
+N.k5b={bg:'neva',sp:'katya',lines:[
+  L('@me','你留下。琴我们去要回来。'),
+  L('卡佳','要回来？跟谁要。'),
+  L('@me','跟他们要。一个人去要，他们不理；十个人去要，他们就得写报告。'),
+  L('卡佳','你从哪儿学来的这套。'),
+  L('@me','我妈排队排了二十年，她教我什么时候该往前站一步。'),
+  L('','她沉默了一会儿，然后说：好。那我们试试。')
+],next:'k6'};
+
+N.k5c={bg:'neva',sp:'katya',lines:[
+  L('','我什么也没说。'),
+  L('','风从河上过来，带着水腥味。她把额前的头发拨到耳后，站起来。'),
+  L('卡佳','行。那就这样。'),
+  L('@me','卡佳。'),
+  L('卡佳','不用解释。沉默也是一种回答，我又不是听不懂。'),
+  L('','她走下堤岸的台阶，鞋跟敲在石头上，一声一声。')
+],next:'k6'};
+
+N.k6={bg:'neva',sp:'katya',lines:[
+  L('','七月的第一个星期，白夜开始变短。天还是会亮，但会晚十七分钟。'),
+  L('','卡佳在站台上等我，或者不等我，取决于我那天说的话。'),
+  L('','她把那盘磁带又塞给我一次。'),
+  L('卡佳','这一面是四首。第二面还空着。'),
+  L('卡佳','空着的那一面，留给你。')
+],choices:[
+  {t:'握住她递磁带的那只手。',aff:{katya:3},next:function(){return state.aff.katya>=9?'kt':'kn';}},
+  {t:'把磁带收进口袋，说"我会写完"。',aff:{katya:1},next:function(){return state.aff.katya>=9?'kt':'kn';}}
+]};
+
+N.kt={bg:'neva',sp:'katya',lines:[
+  L('','她的手比我想的凉。她没有抽回去。'),
+  L('卡佳','阿廖沙。'),
+  L('@me','嗯。'),
+  L('卡佳','我不太会说这种话。我就说一句。'),
+  L('卡佳','这个夏天，是我活到十八岁最好的一段。'),
+  L('','然后她踮起脚，很轻地碰了一下我的脸，像在试一个音量。'),
+  L('卡佳','别写得太好听。写真的。')
+],end:{code:'katya_true',label:'TRUE END',title:'开到最大',
+  desc:'那盘磁带的第二面，最后录了四首。第一首的第一句是：我们把音量开到最大，是为了听不见外面。录的时候她把麦克风推到音箱前面，说要让隔壁也听见。',
+  after:'ka0'}};
+
+N.kn={bg:'neva',sp:'katya',lines:[
+  L('','她点头，把磁带塞好，退后一步。'),
+  L('卡佳','那我走了。'),
+  L('@me','卡佳。'),
+  L('卡佳','别送了。站台上人多，被人看见不好。'),
+  L('','她上了车。车窗上有一层灰，她用手指在上面画了一个圈，没有写字。'),
+  L('','车开走以后，那个圈还在，慢慢被路灯照得发白。')
+],end:{code:'katya_normal',label:'ENDING A',title:'空台',
+  desc:'那年冬天，我在收音机里听到一首很像她的歌，只播了一次。后来再也没有。据说那个乐队只存在了四个月，磁带散在十几个人手里，最后都消磁了。'}};
+
+N.ka0={chapter:'第二年 · 磁带',bg:'room',lines:[
+  L('','第二年六月，白夜又来的时候，我收到一个包裹。'),
+  L('','里面是一盘磁带，外壳上还是那支圆珠笔的字：第二面 四首。'),
+  L('','附了一张纸："我在莫斯科的宿舍里录的。这里晚上真的会黑，我不习惯。"'),
+  L('','"你要是还没走，就等我。你要是走了，就当我没写。"'),
+  L('','纸的背面还有一行，写得很小："我把音量开到最大了。"')
+],end:{code:'katya_after',label:'AFTER',title:'磁带第二面',
+  desc:'包裹里没有地址，只有邮戳。我把磁带放进那台借来的录音机，第一声出来的时候，屋子里的空气动了一下。'}};
+
+/* ========== 薇拉线 ========== */
+N.v0={chapter:'薇拉 · 被撕掉的那几页',bg:'library',sp:'vera',lines:[
+  L('','图书馆下午三点以后几乎没有人。管理员在另一头打毛衣。'),
+  L('','薇拉每天都来，坐到闭馆。她有一张自己的借书卡，上面的名字被人用铅笔描过很多遍。'),
+  L('薇拉','你来了。'),
+  L('@me','嗯。那本书粘好了吗。'),
+  L('薇拉','粘好了。但是少一页。'),
+  L('薇拉','少的那一页，我凭记忆补了。补得不一定对。')
+],next:'v1'};
+
+N.v1={bg:'library',sp:'vera',lines:[
+  L('','她把一张纸推过来，上面用铅笔写着几行字，字迹很像书里的排版。'),
+  L('薇拉','你看。像不像。'),
+  L('@me','像。但是有一句你写得太顺了。'),
+  L('薇拉','……真的？'),
+  L('@me','真的。她不会写得那么顺。她那时候不敢。')
+],choices:[
+  {t:'把那一句改得更涩一点。',aff:{vera:2},next:'v1a'},
+  {t:'说"你补得比原作好"。',aff:{vera:1},next:'v1b'},
+  {t:'说"别补了，空着也挺好"。',aff:{vera:0},next:'v1c'}
+]};
+
+N.v1a={bg:'library',sp:'vera',lines:[
+  L('','我拿过铅笔，把那一句的语序打乱，去掉两个形容词。'),
+  L('','她看着，忽然笑了。'),
+  L('薇拉','你怎么知道她会这么写。'),
+  L('@me','因为难过的人说话都费劲。'),
+  L('薇拉','……你这个人，说话真难听。'),
+  L('','但她把那张纸收起来的时候，动作很小心。')
+],next:'v2'};
+
+N.v1b={bg:'library',sp:'vera',lines:[
+  L('@me','你补得比原作好。'),
+  L('薇拉','不可能。'),
+  L('@me','真的。她那时候要藏，你不用。'),
+  L('','她低下头，很久没说话。'),
+  L('薇拉','我不用，是因为没有人会来看我写的东西。'),
+  L('薇拉','这不算自由。这算没人管。')
+],next:'v2'};
+
+N.v1c={bg:'library',sp:'vera',lines:[
+  L('@me','别补了。空着也挺好。'),
+  L('薇拉','空着？'),
+  L('@me','少一页，别人就会一直想那一页写了什么。'),
+  L('','她把铅笔放下，看着那张纸。'),
+  L('薇拉','……也许你说得对。'),
+  L('薇拉','但我不喜欢空着。我这辈子空着的东西已经够多了。')
+],next:'v2'};
+
+N.v2={bg:'neva',sp:'vera',lines:[
+  L('','她家在河的另一边。父亲是会计，母亲在邮局。家里的规矩是：晚饭必须一起吃。'),
+  L('薇拉','他给我报了技校的会计班。九月开学。'),
+  L('@me','你报了语文系。'),
+  L('薇拉','我偷偷报了。志愿表交上去的时候，我手一直在抖。'),
+  L('薇拉','如果考不上，我就得去学记账。然后一辈子记账。')
+],next:'v3'};
+
+N.v3={bg:'neva',sp:'vera',lines:[
+  L('','我们在堤岸上走。她走得很慢，像在数石板。'),
+  L('薇拉','你知道最难受的是什么吗。'),
+  L('@me','什么。'),
+  L('薇拉','不是他们不让我读。是他们觉得我读这个是"想不开"。'),
+  L('薇拉','他们说：诗不能当饭吃。'),
+  L('薇拉','我知道不能当饭吃。可是没有它，我更吃不下。')
+],next:'v4'};
+
+N.v4={bg:'library',sp:'vera',lines:[
+  L('','七月初，图书馆要清点藏书，闭馆两天。'),
+  L('','我们去帮忙搬书。清到最后一排的时候，管理员从外面把门锁上了，她以为里面没人。'),
+  L('','书架之间只有一条很窄的过道，我们背靠背坐着，等钥匙。'),
+  L('薇拉','……她大概要八点才回来。'),
+  L('@me','那我们有两个小时。')
+],next:'v4c'};
+
+N.v4c={modeOnly:'close',bg:'library',sp:'vera',lines:[
+  L('','天的光从高窗落下来，落在书架顶上，像落在一层灰上。'),
+  L('','她忽然开始念诗，很轻，念的是一首我不认识的。'),
+  L('','念到一半她停了，说：我忘了后面。'),
+  L('@me','那就从头再念。'),
+  L('','她真的从头再念。念的时候我转过身，我们离得很近，近到能看清她睫毛上的灰。'),
+  L('','她没有躲开。她的手放在我手背上，很轻，像在按一页会飞走的纸。'),
+  L('薇拉','……不要动。'),
+  L('薇拉','我怕一动，这个就没了。')
+],next:'v5'};
+
+N.v5={bg:'library',sp:'vera',lines:[
+  L('','放榜在八月初。那之前，她父亲已经替她交了技校的学费。'),
+  L('薇拉','押金不退。他说，这就是代价。'),
+  L('@me','你还去考吗。'),
+  L('薇拉','考。'),
+  L('薇拉','就算考上了，我也得自己跟他要那笔钱。'),
+  L('薇拉','我没有钱。我只有一张借书卡和一堆抄下来的句子。')
+],choices:[
+  {t:'"钱我去想办法。"',aff:{vera:2},next:'v5a'},
+  {t:'"先把榜等到，别提前认输。"',aff:{vera:2},next:'v5b'},
+  {t:'"也许你爸说得对。"',aff:{vera:0},next:'v5c'}
+]};
+
+N.v5a={bg:'library',sp:'vera',lines:[
+  L('@me','钱我去想办法。'),
+  L('薇拉','你哪来的钱。'),
+  L('@me','我去码头卸货。一个夏天能干三个月。'),
+  L('薇拉','你还要体检，还要等通知。'),
+  L('@me','那就白天体检，晚上卸货。'),
+  L('','她看着我，眼睛忽然红了，但她忍住了，只是把书抱得更紧。'),
+  L('薇拉','阿廖沙，你别对我这么好。'),
+  L('薇拉','我怕我还不起。')
+],next:'v6'};
+
+N.v5b={bg:'library',sp:'vera',lines:[
+  L('@me','先把榜等到。别提前认输。'),
+  L('薇拉','万一没考上呢。'),
+  L('@me','那也是八月的以后再说。你现在提前难过，等于难过两遍。'),
+  L('','她愣了一下，然后慢慢笑了。'),
+  L('薇拉','这句话我要抄下来。'),
+  L('薇拉','抄在借书卡的背面。')
+],next:'v6'};
+
+N.v5c={bg:'library',sp:'vera',lines:[
+  L('@me','也许你爸说得对。'),
+  L('','她把书放回架子上，动作很稳。'),
+  L('薇拉','我知道他对。'),
+  L('薇拉','可是"对"这件事，跟"我要不要活成这样"，是两件事。'),
+  L('','那天她没有再说话。闭馆的铃响了两遍。')
+],next:'v6'};
+
+N.v6={bg:'library',sp:'vera',lines:[
+  L('','八月五号，名单贴在大学门口的墙上。'),
+  L('','人多得像在排队买什么。有人哭，有人笑，有人看完就往回走，一句话不说。'),
+  L('','薇拉站在人群外面，没有往前走。'),
+  L('薇拉','你帮我看。'),
+  L('薇拉','我不敢。')
+],choices:[
+  {t:'挤进去，一个一个找她的名字。',aff:{vera:3},next:function(){return state.aff.vera>=9?'vt':'vn';}},
+  {t:'拉着她的手，一起挤进去。',aff:{vera:2},next:function(){return state.aff.vera>=9?'vt':'vn';}}
+]};
+
+N.vt={bg:'library',sp:'vera',lines:[
+  L('','她的名字在第三栏，第七个。'),
+  L('','我回头看，她还站在那里，手攥着围巾的角。'),
+  L('@me','薇拉。'),
+  L('','我只叫了她的名字，她就懂了。'),
+  L('','她走过来，走得很慢，然后在我面前停下，忽然把头埋在我肩上。'),
+  L('薇拉','……我没哭。'),
+  L('@me','嗯。'),
+  L('薇拉','我只是，终于可以喘一口气了。')
+],end:{code:'vera_true',label:'TRUE END',title:'借书卡',
+  desc:'九月她去上课，借书卡换成了学生证。她在卡的背面抄了一句诗，抄的是她自己补的那一页。字很小，要凑近才看得清。',
+  after:'va0'}};
+
+N.vn={bg:'library',sp:'vera',lines:[
+  L('','我找了三遍，没有她的名字。'),
+  L('','我走回来，不知道怎么开口。她看了我的脸，就知道了。'),
+  L('薇拉','没事。'),
+  L('薇拉','我早想到了。'),
+  L('','她把围巾往上拉了拉，遮住半张脸。'),
+  L('薇拉','谢谢你帮我看。真的。')
+],end:{code:'vera_normal',label:'ENDING B',title:'诗集第三页',
+  desc:'九月她去了技校。后来我在图书馆见到她一次，她在还一本会计手册。那本被撕掉一页的诗集，还放在原来的位置上，没有人再借。'}};
+
+N.va0={chapter:'第二年 · 小册子',bg:'room',lines:[
+  L('','第二年春天，我收到一个牛皮纸信封，里面是一本薄薄的小册子。'),
+  L('','封面是手绘的，印数写着：五十。'),
+  L('','第一页只有一句话："献给那个帮我看榜的人。"'),
+  L('','最后一页是空的。她在下面用铅笔写：这一页留着，等下一本。')
+],end:{code:'vera_after',label:'AFTER',title:'第二本诗集',
+  desc:'小册子在学校里传了半年，回来的时候边角都软了。有人说看不懂，有人说抄了三遍。她把这两句话都记在了本子上。'}};
+
+/* ========== 娜佳线 ========== */
+N.n0={chapter:'娜佳 · 配给单',bg:'yard',sp:'nadya',lines:[
+  L('','院子里那张长椅，坐久了会往下陷。娜佳说这样正好，像有人抱着。'),
+  L('','她每天六点起，坐四十分钟电车去工厂，晚上七点回来，手上有机油味。'),
+  L('娜佳','今天检验了三百二十个轴承。有三个不合格。'),
+  L('@me','你怎么知道是哪三个。'),
+  L('娜佳','听声音。好的转起来是"嗡"，坏的是"嗡——咔"。'),
+  L('娜佳','我耳朵比仪器准。仪器要预热，我不用。')
+],next:'n1'};
+
+N.n1={bg:'yard',sp:'nadya',lines:[
+  L('','她妈从三楼窗口探出头，喊她上去，说客人快到了。'),
+  L('','她没动，把手在裤子上擦了擦。'),
+  L('娜佳','我跟你说个事，你别笑。'),
+  L('@me','你说。'),
+  L('娜佳','我想有一间自己的屋子。就一间。有窗，窗台能放一盆花。')
+],choices:[
+  {t:'"那不难。工厂不是分房吗。"',aff:{nadya:1},next:'n1a'},
+  {t:'"那你得排很久的队吧。"',aff:{nadya:2},next:'n1b'},
+  {t:'"花在列宁格勒活不了。"',aff:{nadya:0},next:'n1c'}
+]};
+
+N.n1a={bg:'yard',sp:'nadya',lines:[
+  L('@me','那不难。工厂不是分房吗。'),
+  L('娜佳','分。排到我的时候，我已经四十岁了。'),
+  L('娜佳','而且分房要先结婚。结了婚才有资格排。'),
+  L('','她说完，抬头看了一眼三楼那扇窗。'),
+  L('娜佳','你看，所有事都绕回同一个地方。')
+],next:'n2'};
+
+N.n1b={bg:'yard',sp:'nadya',lines:[
+  L('@me','那你得排很久的队吧。'),
+  L('娜佳','嗯。排队这件事我熟。'),
+  L('娜佳','买面包排队，分房排队，连领一张证明都要排队。'),
+  L('娜佳','我这辈子的时间，一半在车间，一半在队里。'),
+  L('','她说完把布袋往脚边挪了挪，好像那也是个要排队的东西。')
+],next:'n2'};
+
+N.n1c={bg:'yard',sp:'nadya',lines:[
+  L('@me','花在列宁格勒活不了。太冷了。'),
+  L('娜佳','能活。'),
+  L('娜佳','我们车间窗台上就有一盆，没人管它，它自己长。'),
+  L('娜佳','冬天叶子冻掉，春天又长出来。它比我顽强。'),
+  L('','她笑了一下，那个笑有点像在替那盆花骄傲。')
+],next:'n2'};
+
+N.n2={bg:'class',sp:'nadya',lines:[
+  L('','第二天我去技校找她，她正在带新生练锉刀。'),
+  L('','一个男生手滑，铁片划到她手背，血一下就出来了。'),
+  L('','她把手指含在嘴里，含了一会儿，然后继续讲。'),
+  L('娜佳','没事。这种口子，我们叫"入门礼"。'),
+  L('@me','去医务室。'),
+  L('娜佳','医务室三点就关门了。')
+],next:'n3'};
+
+N.n3={bg:'yard',sp:'nadya',lines:[
+  L('','晚上她把纱布拆开给我看。伤口不深，但很长。'),
+  L('娜佳','你看，像不像一条铁路。'),
+  L('@me','不像。'),
+  L('娜佳','像。从这儿到这儿，中间还有一站。'),
+  L('','她指着自己的手背，认真得像个绘图员。'),
+  L('娜佳','我以后要是有了那间屋子，就在窗台上放一盆花，再放一张椅子。'),
+  L('娜佳','椅子要朝着窗。')
+],next:'n4'};
+
+N.n4={bg:'yard',sp:'nadya',lines:[
+  L('','白夜最长的那个星期，我们几乎每天晚上都坐在那张长椅上。'),
+  L('','院子里没有别人。晾衣绳上的床单在风里慢慢转，像一面不想举起来的旗。'),
+  L('','她把手套摘下来一只，递给我。'),
+  L('娜佳','你手凉。我干活，手热。')
+],next:'n4c'};
+
+N.n4c={modeOnly:'close',bg:'yard',sp:'nadya',lines:[
+  L('','我把手套戴上，里面还有她的温度。'),
+  L('','她靠过来一点，肩膀碰到我的肩膀，没有挪开。'),
+  L('','我们就这样坐着，看天从灰蓝变成更浅的灰蓝。'),
+  L('娜佳','阿廖沙。'),
+  L('@me','嗯。'),
+  L('娜佳','你身上没有机油味。'),
+  L('娜佳','你身上是纸的味道。'),
+  L('','她说完，把头轻轻靠在我肩上，像放下一件很重的东西。')
+],next:'n5'};
+
+N.n5={bg:'yard',sp:'nadya',lines:[
+  L('','八月，她妈把日子定下来了。十月三号，办酒，三桌。'),
+  L('','男方带来一台缝纫机和一块呢子。她妈摸了很久那块呢子，说这料子实在。'),
+  L('','娜佳在院子里等她妈上楼，然后对我说：'),
+  L('娜佳','我不想去。'),
+  L('娜佳','但是我不知道我能去哪儿。')
+],choices:[
+  {t:'"那就别去。我跟你一起想办法。"',aff:{nadya:2},next:'n5a'},
+  {t:'"你要是不去，你妈怎么办。"',aff:{nadya:1},next:'n5b'},
+  {t:'"去吧。日子总能过。"',aff:{nadya:0},next:'n5c'}
+]};
+
+N.n5a={bg:'yard',sp:'nadya',lines:[
+  L('@me','那就别去。我跟你一起想办法。'),
+  L('娜佳','什么办法。'),
+  L('@me','先去申请调岗，调到有单身宿舍的车间。哪怕是一间集体宿舍的床位。'),
+  L('@me','有了床位，你就不用靠结婚换房子。'),
+  L('','她低着头，很久没说话，然后用手背擦了一下眼睛。'),
+  L('娜佳','你怎么连这个都知道。'),
+  L('@me','我妈教我的。她说女人要是有一间自己的屋子，很多事情就不用忍。')
+],next:'n6'};
+
+N.n5b={bg:'yard',sp:'nadya',lines:[
+  L('@me','你要是不去，你妈怎么办。'),
+  L('','她沉默了一会儿。'),
+  L('娜佳','她这辈子就是这么过来的。她觉得这是为我好。'),
+  L('娜佳','她不是坏人。她只是不知道还有别的活法。'),
+  L('','她说完站起来，把布袋提在手里。'),
+  L('娜佳','你说的对。我走了。')
+],next:'n6'};
+
+N.n5c={bg:'yard',sp:'nadya',lines:[
+  L('@me','去吧。日子总能过。'),
+  L('','她看了我很久。那个眼神我后来想了很久，才明白是什么。'),
+  L('','不是恨，是失望。失望比恨冷。'),
+  L('娜佳','嗯。总能过。'),
+  L('','她上楼了。三楼的灯亮了一下，又灭了。')
+],next:'n6'};
+
+N.n6={bg:'yard',sp:'nadya',lines:[
+  L('','九月最后一天，她把一张纸摊在长椅上。'),
+  L('','是调岗申请。签字栏空着。'),
+  L('娜佳','车间主任说，签了就得自己去住集体宿舍。六个人一间。'),
+  L('娜佳','没有厨房，没有窗。'),
+  L('','她把笔递给我，又收了回去。'),
+  L('娜佳','我自己签。这个得我自己签。')
+],choices:[
+  {t:'把笔递还给她，说"我等你签完"。',aff:{nadya:3},next:function(){return state.aff.nadya>=8?'nt':'nn';}},
+  {t:'说"六个人一间也比三桌酒席强"。',aff:{nadya:1},next:function(){return state.aff.nadya>=8?'nt':'nn';}}
+]};
+
+N.nt={bg:'yard',sp:'nadya',lines:[
+  L('','她签了。字写得很用力，笔尖把纸戳破了一点。'),
+  L('','然后她把纸叠好，放进工装的口袋里，拍了拍。'),
+  L('娜佳','好了。'),
+  L('@me','嗯。'),
+  L('娜佳','阿廖沙，你以后要是路过那栋宿舍楼，就抬头看看。'),
+  L('娜佳','窗台上要是有一盆花，那就是我。')
+],end:{code:'nadya_true',label:'TRUE END',title:'一个人的队',
+  desc:'十月三号那天，她没去。她在集体宿舍的四楼，把床铺好，把窗擦干净，然后在窗台上放了一个罐头盒，里面插着一枝从院子里折的丁香。',
+  after:'na0'}};
+
+N.nn={bg:'yard',sp:'nadya',lines:[
+  L('','她把纸收起来，没有签。'),
+  L('娜佳','算了。'),
+  L('@me','为什么。'),
+  L('娜佳','我妈今天早上给我煮了两个鸡蛋。她自己没吃。'),
+  L('','她把笔塞回口袋，站起来。'),
+  L('娜佳','阿廖沙，有些队，排着排着就排完了。')
+],end:{code:'nadya_normal',label:'ENDING C',title:'分配单',
+  desc:'十月三号，三桌酒席。她穿了一件新的蓝呢子外套，是那块呢子做的。她在席间出来透了一次气，站在楼道里，看见我，点了点头。'}};
+
+N.na0={chapter:'两年后 · 钥匙',bg:'street',lines:[
+  L('','两年后的秋天，我在楼下遇见她。'),
+  L('','她怀里抱着一个孩子，另一只手拎着菜。她说她搬进了新楼，五楼，有电梯。'),
+  L('','她说窗台上有三盆花。'),
+  L('','然后她把钥匙掏出来给我看，钥匙上系着一根红绳。'),
+  L('娜佳','我自己挣的。')
+],end:{code:'nadya_after',label:'AFTER',title:'窗台上的花',
+  desc:'她把钥匙收回去的时候，很小心地按了按口袋，像在确认一件很重要的事还在。'}};
+
+/* ========== 无人线 ========== */
+N.z0={chapter:'一个人的白夜',bg:'street',lines:[
+  L('','那个夏天我谁也没找。'),
+  L('','我一个人在城里走。从瓦西里岛走到涅瓦大街，从涅瓦大街走到莫斯科站，再走回来。'),
+  L('','天一直不黑，路灯亮着，却照不出影子。'),
+  L('','我在桥上站了两个小时，看开桥，看驳船过去，看水把灯揉碎。')
+],next:'z1'};
+
+N.z1={bg:'neva',lines:[
+  L('','九月，通知下来了。体检合格，去服役。'),
+  L('','母亲把我的毛衣拆了，重新织了一遍，说这样厚一点。'),
+  L('','我走的那天，谁也没来送。'),
+  L('','车开动的时候，我看见站台上有一盆花，不知道是谁放的。')
+],end:{code:'alone',label:'ENDING D',title:'一个人的白夜',
+  desc:'后来我在很多城市见过不黑的夜，都不像列宁格勒。因为那里的夜不是不黑，是有人在等你回去，等到天亮。'}};
+
+/* ========== 隐藏章节 ========== */
+N.h1={chapter:'第二十年',bg:'neva',lines:[
+  L('','二〇〇六年，我回到这座城市。它已经不叫列宁格勒了。'),
+  L('','河堤还是那条河堤，石头换过一批，护栏重新刷了漆。'),
+  L('','有人在这个城市里发财，有人离开了再没回来，有人一直住在那栋楼里，把墙纸换成了新的。'),
+  L('','我在河堤上站了很久，然后手机响了。')
+],next:'h2'};
+
+N.h2={bg:'neva',lines:[
+  L('','电话那头是一个女人的声音，很平静，说她在一家唱片店看到一盘磁带。'),
+  L('','外壳上写着：第一面 四首。圆珠笔的字迹。'),
+  L('','她说：这盘磁带是我十八岁的时候录的。'),
+  L('','她说：你还在写东西吗。')
+],next:'h3'};
+
+N.h3={bg:'neva',lines:[
+  L('','我挂了电话，继续在城里走。'),
+  L('','图书馆变成了银行，技校的车间拆了，盖了商场。'),
+  L('','院子还在。长椅换了新的，那块松掉的板没有了。'),
+  L('','三楼的窗台上，有一盆花。不知道是谁放的，也不知道是不是同一盆。')
+],next:'h4'};
+
+N.h4={bg:'street',lines:[
+  L('','那天夜里，我在城里走了一整夜。'),
+  L('','白夜六月才有，可这个城市已经不睡了。二十四小时便利店，霓虹灯，夜里两点还有人在打电话。'),
+  L('','我想起十七岁那年的夏天，想起那三个女孩，想起我一句也没说出口的那些话。'),
+  L('','原来有些话，说出来是一个结局，不说出来是另一个。而两个都不会重来。')
+],next:'h5'};
+
+N.h5={bg:'neva',lines:[
+  L('','天快亮的时候，我又回到河堤。'),
+  L('','东方开始发白。这一次，是真的要亮了。')
+],choices:[
+  {t:'给那个号码回一个电话。',next:'ht'},
+  {t:'把手机收起来，等日出。',next:'hn'}
+]};
+
+N.ht={bg:'neva',lines:[
+  L('','电话响了四声才被接起来。'),
+  L('@me','是我。'),
+  L('','那头沉默了很久，久到我以为信号断了。'),
+  L('','然后她说：我在河堤上。就在你后面。'),
+  L('','我转过身。天亮了，光从她的肩膀后面照过来。')
+],end:{code:'hidden_true',label:'TRUE END',title:'没有夜晚的城市',
+  desc:'二十年前的那个夏天，我们谁也没有说清楚。二十年后，我们在一座不睡觉的城市里，把话说完了。这一次没有人赶时间。'}};
+
+N.hn={bg:'neva',lines:[
+  L('','我把手机收起来，放进外套口袋。'),
+  L('','太阳出来了，光是斜的，把桥的影子拉得很长。'),
+  L('','我想，有些电话不打更好。有些故事，停在它该停的地方。'),
+  L('','我在堤岸上坐到八点，然后去买了张回程的票。')
+],end:{code:'hidden_normal',label:'ENDING E',title:'等下一场梅雨',
+  desc:'这座城市后来我又回去过几次。每次都在六月。因为只有那时候，夜才短得让人来得及后悔。'}};
+
+/* ===================== 引擎 ===================== */
+var ENDINGS={
+  katya_true:{label:'TRUE END',title:'开到最大',desc:'卡佳 · 真结局'},
+  katya_normal:{label:'ENDING A',title:'空台',desc:'卡佳 · 离别结局'},
+  katya_after:{label:'AFTER',title:'磁带第二面',desc:'卡佳 · 后日谈'},
+  vera_true:{label:'TRUE END',title:'借书卡',desc:'薇拉 · 真结局'},
+  vera_normal:{label:'ENDING B',title:'诗集第三页',desc:'薇拉 · 离别结局'},
+  vera_after:{label:'AFTER',title:'第二本诗集',desc:'薇拉 · 后日谈'},
+  nadya_true:{label:'TRUE END',title:'一个人的队',desc:'娜佳 · 真结局'},
+  nadya_normal:{label:'ENDING C',title:'分配单',desc:'娜佳 · 离别结局'},
+  nadya_after:{label:'AFTER',title:'窗台上的花',desc:'娜佳 · 后日谈'},
+  alone:{label:'ENDING D',title:'一个人的白夜',desc:'无人线 · 独行结局'},
+  hidden_true:{label:'TRUE END',title:'没有夜晚的城市',desc:'隐藏章节 · 真结局'},
+  hidden_normal:{label:'ENDING E',title:'等下一场梅雨',desc:'隐藏章节 · 结局'}
+};
+var SAVE='meiyu_save_v2', UNLOCK='meiyu_endings_v2', CFG='meiyu_cfg_v1';
+
+var state={mode:'normal',node:null,i:0,lines:[],aff:{katya:0,vera:0,nadya:0},name:'陈屿',fore:'A',hist:[],running:false};
+var cfg={speed:26,auto:false,sprite:true};
+var typing=false,typer=null,curText='',autoTimer=null,lastChoice=0,curSprite=null,skipTimer=null;
+
+var stage=document.getElementById('stage');
+var bgA=document.getElementById('bgA'),bgB=document.getElementById('bgB');
+var spriteEl=document.getElementById('sprite'),spImg=document.getElementById('spImg');
+var dlg=document.getElementById('dialog'),namebox=document.getElementById('namebox'),nameEl=document.getElementById('name');
+var txtEl=document.getElementById('text'),nextEl=document.getElementById('next');
+var choicesEl=document.getElementById('choices'),chapterEl=document.getElementById('chapter');
+var modal=document.getElementById('modal'),mTitle=document.getElementById('mTitle'),
+    mBody=document.getElementById('mBody'),mActs=document.getElementById('mActs');
+var modeTag=document.getElementById('modeTag'),toastEl=document.getElementById('toast');
+
+function scale(){
+  var vw=window.innerWidth,vh=window.innerHeight;
+  var portrait=vh>vw*1.15;
+  stage.classList.toggle('portrait',portrait);
+  stage.style.setProperty('--s',(stage.clientWidth/100*(portrait?2.4:1))+'px');
+}
+window.addEventListener('resize',scale);
+
+try{
+  var sc=JSON.parse(localStorage.getItem(CFG)||'null');
+  if(sc){ cfg.speed=sc.speed||26; cfg.auto=(sc.auto!==false); cfg.sprite=(sc.sprite!==false); }
+}catch(e){}
+function saveCfg(){ try{ localStorage.setItem(CFG,JSON.stringify(cfg)); }catch(e){} }
+try{
+  document.querySelector('#menu button[data-act="auto"]').classList.toggle('active',!!cfg.auto);
+}catch(e){}
+
+/* ---------- 背景 / 立绘 ---------- */
+function setBg(key){
+  var url=BG[key]; if(!url) return;
+  var curA=state.fore==='A';
+  var cur=curA?bgA:bgB, nxt=curA?bgB:bgA;
+  if(cur.dataset.key===key){ return; }
+  nxt.style.backgroundImage='url("'+url+'")';
+  nxt.dataset.key=key;nxt.classList.add('on');cur.classList.remove('on');
+  state.fore=curA?'B':'A';
+}
+function setSprite(id){
+  if(!cfg.sprite){ spriteEl.classList.remove('on');curSprite=id||null;return; }
+  if(!id){ spriteEl.classList.remove('on');curSprite=null;return; }
+  if(curSprite===id){ spriteEl.classList.add('on');return; }
+  spImg.src=SPR[id]||'';curSprite=id;spriteEl.classList.add('on');
+}
+
+/* ---------- 打字机 ---------- */
+function typeText(t){
+  clearInterval(typer);
+  typing=true;curText=t;txtEl.textContent='';nextEl.classList.remove('on');
+  var i=0;
+  typer=setInterval(function(){
+    i++;txtEl.textContent=t.slice(0,i);
+    if(i>=t.length){clearInterval(typer);typing=false;lineDone();}
+  },cfg.speed);
+}
+function finishTyping(){
+  if(!typing) return;
+  clearInterval(typer);txtEl.textContent=curText;typing=false;lineDone();
+}
+function lineDone(){
+  nextEl.classList.add('on');
+  if(!cfg.auto) return;
+  autoTimer=setTimeout(advance,1500);
+}
+
+/* ---------- 节点 ---------- */
+function linesOf(node){
+  if(!node.lines) return [];
+  return node.lines.filter(function(l){ return l.t && (!l.m||l.m===state.mode); });
+}
+function showNode(id,startIdx,noCard){
+  var node=N[id]; if(!node) return;
+  if(!state.running) return;
+  if(node.modeOnly && node.modeOnly!==state.mode){ showNode(node.next,startIdx); return; }
+  state.node=id;
+  if(node.chapter && !noCard){ state.lines=[];state.i=0; showChapter(node.chapter,function(){ showNode(id,startIdx,true); }); return; }
+  if(node.bg) setBg(node.bg);
+  if(node.sp!==undefined) setSprite(node.sp);
+  state.lines=linesOf(node);
+  state.i=startIdx||0;
+  dlg.classList.add('on');namebox.classList.remove('on');txtEl.textContent='';
+  if(!state.lines.length){ afterNode(node); return; }
+  renderLine();
+}
+function renderLine(){
+  var l=state.lines[state.i];
+  if(!l){ afterNode(N[state.node]); return; }
+  if(l.bg) setBg(l.bg);
+  if(l.sp!==undefined) setSprite(l.sp);
+  var nm=(l.n==='@me')?state.name:l.n;
+  if(nm){ nameEl.textContent=nm;namebox.classList.add('on'); }
+  else { namebox.classList.remove('on'); }
+  state.hist.push({n:nm,t:l.t});
+  if(state.hist.length>240) state.hist.shift();
+  typeText(l.t);
+}
+function advance(){
+  clearTimeout(autoTimer);
+  if(!state.running) return;
+  if(chapterEl.classList.contains('on')) return;
+  if(modal.classList.contains('on')) return;
+  if(choicesEl.classList.contains('on')) return;
+  if(!state.lines||!state.lines.length) return;
+  if(typing){ finishTyping(); return; }
+  var node=N[state.node];
+  state.i++;
+  if(state.i>=state.lines.length){ afterNode(node); return; }
+  renderLine();
+}
+function afterNode(node){
+  if(!node) return;
+  if(node.choices){ renderChoices(node.choices); return; }
+  if(node.end){ showEnding(node.end); return; }
+  if(node.next){ showNode(node.next); return; }
+}
+function renderChoices(list){
+  choicesEl.innerHTML='';
+  list.forEach(function(c){
+    var b=document.createElement('button');
+    b.textContent=c.t;
+    b.onclick=function(){
+      lastChoice=Date.now();
+      choicesEl.classList.remove('on');choicesEl.innerHTML='';
+      if(c.aff){ for(var k in c.aff) state.aff[k]=(state.aff[k]||0)+c.aff[k]; }
+      var nx=(typeof c.next==='function')?c.next():c.next;
+      showNode(nx);
+    };
+    choicesEl.appendChild(b);
+  });
+  choicesEl.classList.add('on');
+}
+function showChapter(text,cb){
+  chapterEl.querySelector('.ct').textContent=text;
+  chapterEl.classList.add('on');
+  setTimeout(function(){ chapterEl.classList.remove('on'); setTimeout(cb,650); },1500);
+}
+function unlock(code){
+  try{
+    var a=JSON.parse(localStorage.getItem(UNLOCK)||'[]');
+    if(a.indexOf(code)<0){ a.push(code); localStorage.setItem(UNLOCK,JSON.stringify(a)); }
+  }catch(e){}
+}
+function showEnding(e){
+  unlock(e.code);state.running=false;
+  document.getElementById('eLabel').textContent=e.label;
+  document.getElementById('eTitle').textContent=e.title;
+  document.getElementById('eDesc').innerHTML=
+    (e.desc?'<div>'+esc(e.desc)+'</div>':'')+
+    (e.epi?'<div class="ep">'+(e.after?'＜后日谈＞':'＜后记＞')+'<br>'+esc(e.epi)+'</div>':'');
+  refreshTitle();
+  var ea=document.getElementById('eAfter');
+  if(e.after){
+    ea.style.display='';
+    ea.onclick=function(){
+      stage.classList.remove('ended');
+      document.getElementById('ending').classList.remove('on');
+      state.running=true;
+      dlg.classList.add('on');
+      showNode(e.after);
+    };
+  } else { ea.style.display='none'; }
+  stage.classList.add('ended');
+  document.getElementById('ending').classList.add('on');
+}
+
+/* ---------- 存档 ---------- */
+function saveSlot(s){
+  if(!state.node) return false;
+  var d={node:state.node,i:state.i,mode:state.mode,aff:state.aff,name:state.name,
+    time:new Date().toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}),
+    text:((state.lines[state.i]||state.lines[state.lines.length-1]||{}).t||'').slice(0,24)};
+  try{ localStorage.setItem(SAVE+s,JSON.stringify(d)); return true; }catch(e){ return false; }
+}
+function readSlot(s){
+  try{ var r=localStorage.getItem(SAVE+s); return r?JSON.parse(r):null; }catch(e){ return null; }
+}
+
+/* ---------- 弹窗 ---------- */
+function openModal(title,html,acts){
+  mTitle.textContent=title;mBody.innerHTML=html;mActs.innerHTML='';
+  (acts||[]).forEach(function(a){
+    var b=document.createElement('button');
+    b.className='btn'+(a.gray?' gray':'');
+    b.textContent=a.t;
+    b.onclick=function(){ if(a.fn)a.fn(); else closeModal(); };
+    mActs.appendChild(b);
+  });
+  modal.classList.add('on');
+}
+function closeModal(){
+  modal.classList.remove('on');
+  if(cfg.auto && state.running && !typing && !choicesEl.classList.contains('on') && !chapterEl.classList.contains('on')){
+    clearTimeout(autoTimer); autoTimer=setTimeout(advance,600);
+  }
+}
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function openLog(){
+  if(!state.hist.length){ openModal('记录','<div style="opacity:.5">还没有任何对白。</div>',[{t:'关闭'}]); return; }
+  var h=state.hist.slice(-80).map(function(x){
+    return '<div class="logline">'+(x.n?'<b>'+esc(x.n)+'</b>':'')+esc(x.t)+'</div>';
+  }).join('');
+  openModal('回想',h,[{t:'关闭'}]);
+}
+
+function openSlots(kind){
+  var h='';
+  for(var i=1;i<=4;i++){
+    var d=readSlot(i);
+    h+='<div class="slot" data-s="'+i+'"><div class="n">存档位 '+i+'</div><div class="d">'+
+       (d?(esc(d.time)+'<br>'+esc(d.text||'')):'空')+'</div></div>';
+  }
+  openModal(kind==='save'?'存档':'读档',h,[{t:'关闭'}]);
+  Array.prototype.forEach.call(mBody.querySelectorAll('.slot'),function(el){
+    el.onclick=function(){
+      var s=el.dataset.s;
+      if(kind==='save'){
+        if(saveSlot(s)){ closeModal(); toast('已保存到存档位 '+s); }
+      }else{
+        var d=readSlot(s);
+        if(!d){ toast('这个存档位是空的'); return; }
+        closeModal(); doLoad(d);
+      }
+    };
+  });
+}
+function doLoad(d){
+  if(!d||!d.node||!N[d.node]){ toast('存档版本过旧，无法读取'); return; }
+  state.mode=d.mode||'normal';state.hist=[];
+  var _a=d.aff||{};state.aff={su:_a.su||0,xia:_a.xia||0,jiang:_a.jiang||0,shen:_a.shen||0};
+  state.name=d.name||'陈屿';
+  clearInterval(typer);clearTimeout(autoTimer);typing=false;
+  document.querySelector('#menu button[data-act="skip"]').classList.remove('active');clearInterval(skipTimer);skipTimer=null;
+  stage.classList.remove('ended');
+  document.getElementById('title').classList.remove('on');
+  document.getElementById('ending').classList.remove('on');
+  state.running=true;
+  modeTag.textContent=(state.mode==='close')?'暧昧模式':'普通模式';
+  spriteEl.classList.toggle('hide',!cfg.sprite);
+  spriteEl.classList.remove('on');curSprite=null;lastChoice=0;
+  choicesEl.classList.remove('on');choicesEl.innerHTML='';
+  chapterEl.classList.remove('on');
+  showNode(d.node,d.i);
+  toast('已读取存档');
+}
+
+var toastTimer=null;
+function toast(msg){
+  toastEl.textContent=msg;toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ toastEl.classList.remove('on'); },1500);
+}
+
+function openGallery(){
+  var a=[];try{a=JSON.parse(localStorage.getItem(UNLOCK)||'[]');}catch(e){}
+  var valid=Object.keys(ENDINGS).filter(function(k){return a.indexOf(k)>=0;});
+  var h='<div class="grid">';
+  Object.keys(ENDINGS).forEach(function(k){
+    var e=ENDINGS[k],un=a.indexOf(k)>=0;
+    h+='<div class="cell '+(un?'un':'lock')+'"><div class="c1">'+e.label+'</div><div class="c2">'+
+       (un?esc(e.title):'？？？')+'</div></div>';
+  });
+  h+='</div>';
+  openModal('结局回廊 · 已解锁 '+valid.length+' / 12',h,[{t:'关闭'}]);
+}
+
+function openConfig(){
+  var h=''+
+   '<div class="row"><span>文字速度</span><div class="seg" data-k="speed">'+
+     '<button data-v="46">慢</button><button data-v="26">普通</button><button data-v="10">快</button></div></div>'+
+   '<div class="row"><span>自动播放</span><div class="seg" data-k="auto">'+
+     '<button data-v="1">开</button><button data-v="0">关</button></div></div>'+
+   '<div class="row"><span>显示立绘</span><div class="seg" data-k="sprite">'+
+     '<button data-v="1">开</button><button data-v="0">关</button></div></div>';
+  openModal('设置',h,[{t:'关闭'}]);
+  Array.prototype.forEach.call(mBody.querySelectorAll('.seg'),function(seg){
+    var k=seg.dataset.k;
+    var curNow=String(k==='speed'?cfg.speed:(cfg[k]?1:0));
+    Array.prototype.forEach.call(seg.querySelectorAll('button'),function(b){
+      if(b.dataset.v===curNow) b.classList.add('on');
+      b.onclick=function(){
+        Array.prototype.forEach.call(seg.querySelectorAll('button'),function(x){x.classList.remove('on');});
+        b.classList.add('on');
+        if(k==='speed') cfg.speed=parseInt(b.dataset.v,10);
+        else cfg[k]=(b.dataset.v==='1');
+        saveCfg();
+        if(k==='auto'){
+          var ab=document.querySelector('#menu button[data-act="auto"]');
+          if(ab) ab.classList.toggle('active',cfg.auto);
+        }
+        if(k==='sprite'){
+          spriteEl.classList.toggle('hide',!cfg.sprite);
+          if(cfg.sprite) setSprite(curSprite);
+        }
+      };
+    });
+  });
+}
+
+/* ---------- 交互 ---------- */
+function doAdvance(){
+  if(!state.running) return;
+  if(modal.classList.contains('on')) return;
+  if(choicesEl.classList.contains('on')) return;
+  if(Date.now()-lastChoice<350) return;
+  advance();
+}
+dlg.addEventListener('click',function(e){ e.stopPropagation(); doAdvance(); });
+stage.addEventListener('click',function(e){
+  if(e.target.closest('#dialog')||e.target.closest('#menu')||e.target.closest('#choices')||
+     e.target.closest('#modal')||e.target.closest('.screen')) return;
+  doAdvance();
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');
+  if(b&&b.parentNode&&b.parentNode.id!=='choices') b.blur();
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){ if(modal.classList.contains('on')){ closeModal(); return; } }
+  if(!state.running) return;
+  if(modal.classList.contains('on')) return;
+  if(e.key===' '||e.key==='Enter'){ e.preventDefault(); doAdvance(); }
+});
+
+document.getElementById('menu').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  var act=b.dataset.act;
+  if(act==='log') openLog();
+  else if(act==='auto'){
+    cfg.auto=!cfg.auto;saveCfg();
+    b.classList.toggle('active',cfg.auto);
+    clearTimeout(autoTimer);
+    if(cfg.auto){ autoTimer=setTimeout(advance,700); }
+    toast(cfg.auto?'自动播放：开':'自动播放：关');
+  }
+  else if(act==='skip'){
+    var on=!b.classList.contains('active');
+    b.classList.toggle('active',on);
+    clearInterval(skipTimer);
+    if(on){
+      skipTimer=setInterval(function(){
+        if(!state.running||!b.classList.contains('active')){clearInterval(skipTimer);skipTimer=null;return;}
+        if(choicesEl.classList.contains('on')||modal.classList.contains('on')||chapterEl.classList.contains('on'))return;
+        advance();
+      },90);
+    }
+  }
+  else if(act==='save') openSlots('save');
+  else if(act==='load') openSlots('load');
+  else if(act==='config') openConfig();
+  else if(act==='title') backToTitle(true);
+});
+
+function backToTitle(ask){
+  var go=function(){
+    clearInterval(typer);clearTimeout(autoTimer);typing=false;state.running=false;
+    stage.classList.remove('ended');
+    document.getElementById('ending').classList.remove('on');
+    document.getElementById('title').classList.add('on');
+    choicesEl.classList.remove('on');dlg.classList.remove('on');chapterEl.classList.remove('on');
+    spriteEl.classList.remove('on');curSprite=null;
+    document.querySelector('#menu button[data-act="skip"]').classList.remove('active');
+    clearInterval(skipTimer);skipTimer=null;
+  };
+  if(ask){
+    openModal('回到标题','当前进度如果不存档就会丢失，确定要回到标题吗？',[
+      {t:'继续游戏',gray:true},
+      {t:'回到标题',fn:function(){ closeModal(); go(); }}
+    ]);
+  } else go();
+}
+
+/* ---------- 标题 ---------- */
+document.getElementById('titleMenu').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  var act=b.dataset.act;
+  if(act==='new') askMode();
+  else if(act==='hidden') askHidden();
+  else if(act==='load') openSlots('load');
+  else if(act==='gallery') openGallery();
+  else if(act==='config') openConfig();
+});
+
+function hasAllTrue(){
+  try{
+    var a=JSON.parse(localStorage.getItem(UNLOCK)||'[]');
+    return ['katya_true','vera_true','nadya_true'].every(function(k){ return a.indexOf(k)>=0; });
+  }catch(e){ return false; }
+}
+function refreshTitle(){
+  var el=document.getElementById('tHidden');
+  if(el) el.style.display=hasAllTrue()?'':'none';
+}
+function askHidden(){
+  var h='<div style="font-size:calc(var(--s)*1.15);line-height:1.95">白夜结束后的第二十年。<br>'+
+    '三条真结局全部达成后开启的隐藏章节，共 5 幕，没有分支，只有最后一处抉择。</div>'+
+    '<div style="display:flex;gap:calc(var(--s)*.8);margin-top:calc(var(--s)*1.4)">'+
+    '<button class="btn" data-hm="normal" style="flex:1;text-align:left;padding:calc(var(--s)*1.2)">'+
+      '<b style="display:block;font-size:calc(var(--s)*1.35);margin-bottom:calc(var(--s)*.3)">普通模式</b>'+
+      '<span style="font-size:calc(var(--s)*1.05);opacity:.7">心理描写为主，全程含蓄</span></button>'+
+    '<button class="btn" data-hm="close" style="flex:1;text-align:left;padding:calc(var(--s)*1.2)">'+
+      '<b style="display:block;font-size:calc(var(--s)*1.35);margin-bottom:calc(var(--s)*.3)">暧昧模式</b>'+
+      '<span style="font-size:calc(var(--s)*1.05);opacity:.7">保留亲密互动差分</span></button>'+
+    '</div>';
+  openModal('第二十年',h,[{t:'取消',gray:true}]);
+  Array.prototype.forEach.call(mBody.querySelectorAll('button[data-hm]'),function(btn){
+    btn.onclick=function(){ closeModal(); startHidden(btn.dataset.hm); };
+  });
+}
+function startHidden(mode){
+  state.mode=mode;state.aff={katya:0,vera:0,nadya:0};state.hist=[];state.running=true;
+  modeTag.textContent=(mode==='close')?'暧昧模式':'普通模式';
+  document.getElementById('title').classList.remove('on');
+  document.getElementById('ending').classList.remove('on');
+  spriteEl.classList.toggle('hide',!cfg.sprite);
+  spriteEl.classList.remove('on');curSprite=null;
+  stage.classList.remove('ended');
+  state.node=null;state.lines=[];state.i=0;
+  showChapter('第二十年',function(){ showNode('h1'); });
+}
+
+function askMode(){
+  var h='<div style="font-size:calc(var(--s)*1.15);line-height:1.9">'+
+    '本作共 3 条角色线、12 个结局。两种模式剧情相同，区别在于「暧昧模式」会额外出现拥抱、靠肩、将近未近的对视等亲密场景。三条线的真结局都有各自的「后日谈」；三条真结局全部达成后，标题页会开启隐藏章节「第二十年」。</div>'+
+    '<div style="display:flex;gap:calc(var(--s)*.8);margin-top:calc(var(--s)*1.4)">'+
+    '<button class="btn" data-m="normal" style="flex:1;text-align:left;padding:calc(var(--s)*1.2)">'+
+      '<b style="display:block;font-size:calc(var(--s)*1.35);margin-bottom:calc(var(--s)*.3)">普通模式</b>'+
+      '<span style="font-size:calc(var(--s)*1.05);opacity:.7">心理描写为主，全程含蓄</span></button>'+
+    '<button class="btn" data-m="close" style="flex:1;text-align:left;padding:calc(var(--s)*1.2)">'+
+      '<b style="display:block;font-size:calc(var(--s)*1.35);margin-bottom:calc(var(--s)*.3)">暧昧模式</b>'+
+      '<span style="font-size:calc(var(--s)*1.05);opacity:.7">额外解锁亲密互动场景</span></button>'+
+    '</div>';
+  openModal('选择模式',h,[{t:'取消',gray:true}]);
+  Array.prototype.forEach.call(mBody.querySelectorAll('button[data-m]'),function(btn){
+    btn.onclick=function(){ closeModal(); startGame(btn.dataset.m); };
+  });
+}
+
+document.getElementById('eBack').addEventListener('click',function(){ backToTitle(false); });
+document.getElementById('eGal').addEventListener('click',openGallery);
+
+function startGame(mode){
+  state.mode=mode;state.aff={katya:0,vera:0,nadya:0};state.hist=[];state.running=true;
+  modeTag.textContent=(mode==='close')?'暧昧模式':'普通模式';
+  document.getElementById('title').classList.remove('on');
+  document.getElementById('ending').classList.remove('on');
+  spriteEl.classList.toggle('hide',!cfg.sprite);
+  spriteEl.classList.remove('on');curSprite=null;
+  stage.classList.remove('ended');
+  state.node=null;state.lines=[];state.i=0;
+  showNode('p0');
+}
+
+/* ---------- 预取 ---------- */
+function preloadAll(){
+  ['street','room'].forEach(function(k){ var i=new Image(); i.src=BG[k]; });
+}
+function preloadRest(){
+  ['boiler','library','neva','club','class','yard'].forEach(function(k){ var i=new Image(); i.src=BG[k]; });
+  Object.keys(SPR).forEach(function(k){ var j=new Image(); j.src=SPR[k]; });
+}
+window.addEventListener('load',function(){ setTimeout(preloadRest,1500); });
+
+scale();
+preloadAll();
+refreshTitle();
+</script>
+</body>
+</html>
